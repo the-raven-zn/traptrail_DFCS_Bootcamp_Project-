@@ -24,6 +24,7 @@ def save_reports(incident: dict, sample_path: str, out_dir: str = "reports") -> 
     ev_items = "".join(f"<li>{html.escape(e)}</li>" for e in v["evidence"])
     gap_items = "".join(f"<li>{html.escape(g)}</li>" for g in v["could_not_determine"])
     pb_items = "".join(f"<li>{html.escape(s)}</li>" for s in incident["playbook"])
+    tl_text_items = "".join(f"<li>{html.escape(line)}</li>" for line in incident.get("timeline", [])[:25])
     tl_rows = "".join(
         f"<tr><td>{html.escape(str(e['time']))}</td><td>{e['event_id']}</td>"
         f"<td>{html.escape(str(e.get('source', '')))}</td>"
@@ -69,7 +70,8 @@ def save_reports(incident: dict, sample_path: str, out_dir: str = "reports") -> 
      <b>Evidence SHA-256:</b> <code>{digest}</code></p>
   <section><h2>Verdict</h2><p>{html.escape(v['summary'])}</p></section>
   <section><h2>Key Evidence</h2><ul>{ev_items}</ul></section>
-  <section><h2>Timeline (First 25 Related Events)</h2>
+  <section><h2>Plain-Language Timeline</h2><ul>{tl_text_items}</ul></section>
+  <section><h2>Raw Events (First 25 Related Events)</h2>
     <table><tr><th>Time (UTC)</th><th>Event ID</th><th>Source</th><th>Result</th></tr>{tl_rows}</table>
   </section>
   <section><h2>Could Not Determine</h2><ul>{gap_items}</ul></section>

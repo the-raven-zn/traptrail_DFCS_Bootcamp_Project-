@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>TrapTrail Report - s4</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; color: #0f172a; background: #f8fafc; }
+  .card { max-width: 920px; margin: auto; background: #fff; padding: 24px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; color: #fff; background: #7f1d1d; font-weight: 700; }
+  h1 { margin-top: 0; } h2 { border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e2e8f0; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; }
+</style></head><body><div class="card">
+  <h1>TrapTrail Incident Report <span class="badge">CRITICAL</span></h1>
+  <p><b>Sample:</b> samples/s4.json | <b>MITRE ATT&amp;CK:</b> T1562.002<br>
+     <b>Noise Filter:</b> 1 in window, 1 kept, 0 dropped<br>
+     <b>Evidence SHA-256:</b> <code>8cd770733bff2c25f525b3e669365c9fd1715c3b003c29e5248d4aa656fb4eda</code></p>
+  <section><h2>Verdict</h2><p>Active tampering detected. Treat as an intrusion.</p></section>
+  <section><h2>Key Evidence</h2><ul><li>Log clearing or audit policy change (1102/4719)</li></ul></section>
+  <section><h2>Timeline (First 25 Related Events)</h2>
+    <table><tr><th>Time (UTC)</th><th>Event ID</th><th>Source</th><th>Result</th></tr><tr><td>2026-12-28T17:33:05.2527704Z</td><td>1102</td><td>WINDOWS10</td><td>Audit Success</td></tr></table>
+  </section>
+  <section><h2>Could Not Determine</h2><ul><li>Initial foothold / how the attacker reached the host</li><li>Whether server_passwords.txt was opened (requires object-access auditing 4663)</li></ul></section>
+  <section><h2>Response Playbook</h2><ol><li>Confirm the decoy account (backup_admin) still exists and remains disabled.</li><li>Record the timestamp, source workstation/IP, and target account.</li><li>Export the Security log slice (wevtutil epl Security evidence.evtx) and hash it with SHA-256.</li><li>Check for other 4625/4624/4776 events from the same source IP or workstation.</li><li>Look for password-spraying or auth-burst activity targeting other accounts.</li><li>Temporarily block or rate-limit the source if it is remote.</li><li>List all newly created local accounts (4720) and group membership changes (4732).</li><li>Disable or remove any unauthorized accounts and revert unexpected Administrator additions.</li><li>Reset credentials for accounts used on this endpoint and escalate to the SOC lead.</li><li>Preserve remaining Security logs immediately before any further tampering occurs.</li><li>Isolate the host from the network to prevent lateral movement.</li><li>Escalate immediately as an active intrusion and verify audit policy integrity (auditpol).</li></ol></section>
+  
+        <section>
+          <h2>Agent Triage (Model: qwen2.5:3b)</h2>
+          <p><b>Summary:</b> Active tampering detected. Treat as an intrusion.</p>
+          <p><b>Rule Floor:</b> CRITICAL | <b>Final Severity:</b> CRITICAL |
+             <b>Actions Executed:</b> False</p>
+          <h3>Findings</h3><ul><li>Log clearing or audit policy change (1102/4719). <code>[1102]</code></li></ul>
+          <h3>Proposed Actions (Human Approval Required)</h3><ul><li><b>Confirm decoy account, record, and export logs</b>: To gather evidence and confirm incident details</li><li><b>Block remote source if applicable</b>: Prevent potential lateral movement</li><li><b>Audit system for unauthorized account creations</b>: Ensure there are no unexpected administrator additions</li><li><b>Escalate to SOC lead and network isolation</b>: Immediate action to contain and investigate the intrusion</li></ul>
+        </section>
+</div></body></html>
