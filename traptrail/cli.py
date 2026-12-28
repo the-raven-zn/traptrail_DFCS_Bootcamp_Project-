@@ -10,7 +10,9 @@ from traptrail.report import save_reports
 from traptrail.agent import run_agent
 from traptrail.alert import group_alerts, emit_instant_alert
 from traptrail.timeline import build_timeline
-from traptrail.decoy import check_decoy as decoy_check
+from traptrail.decoy import check_decoy as decoy_check, setup_decoy
+from traptrail.logcollector import watch_security
+from traptrail.forwarder import forward_alerts
 
 console = Console()
 
@@ -121,5 +123,15 @@ def main():
     elif args.cmd == "check":
         res = decoy_check()
         console.print(f"[bold]Decoy Check:[/bold] {res['account']} -> {res['status']}")
+    elif args.cmd == "setup":
+        res = setup_decoy()
+        console.print(f"[bold]Setup done.[/bold] Decoy: {res['account']} | Bait: {res['bait_file']}")
+    elif args.cmd == "watch":
+        def _live_alert(ev, hit):
+            emit_instant_alert(hit, incident_count=1)
+            console.print(f"[bold red]ALERT[/bold red] {ev['time']} Event {ev['event_id']} on {ev['account']} ({ev['source']})")
+        watch_security(on_alert=_live_alert)
+    elif args.cmd == "forward":
+        forward_alerts(url=args.url)
     else:
         console.print(f"[cyan]{args.cmd}[/cyan] command will be wired next.")
