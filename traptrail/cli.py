@@ -10,7 +10,8 @@ from traptrail.report import save_reports
 from traptrail.agent import run_agent
 from traptrail.alert import group_alerts, emit_instant_alert
 from traptrail.timeline import build_timeline
-from traptrail.decoy import check_decoy as decoy_check, setup_decoy
+from traptrail.decoy import check_decoy as decoy_check, check_bait_integrity, setup_decoy
+from traptrail.bundle import create_evidence_bundle
 from traptrail.logcollector import watch_security
 from traptrail.forwarder import forward_alerts
 
@@ -48,7 +49,7 @@ def _build_tools(events: list[dict]):
         "list_local_users": list_local_users,
     }
 
-def cmd_analyze(path: str, use_agent: bool = False, mode: str = "light", offline: bool = False, write_report: bool = False):
+def cmd_analyze(path: str, use_agent: bool = False, mode: str = "light", offline: bool = False, write_report: bool = False, bundle: bool = False):
     with open(path, "r", encoding="utf-8-sig") as f:
         data = json.load(f)
     events = data if isinstance(data, list) else [data]
@@ -97,10 +98,10 @@ def cmd_analyze(path: str, use_agent: bool = False, mode: str = "light", offline
         f"[bold]Next step:[/bold] {playbook[0]}"
     )
     if agent_rep:
-        body += f"\n[bold]Agent ({agent_rep['model_used']}):[/bold] {agent_rep.get('summary', '')}"
+        body += f"\n[bold]Vigil SOC ({agent_rep['model_used']}, advisory only):[/bold] {agent_rep.get('summary', '')}"
     console.print(Panel(body, title="TrapTrail Incident Report", border_style=color))
 
-    if write_report:
+    if write_report or bundle:
         html_p, json_p = save_reports(incident, path)
         console.print(f"[green]Saved reports:[/green] {html_p} | {json_p}")
 
@@ -113,16 +114,21 @@ def main():
     a.add_argument("--mode", choices=["light", "advanced"], default="light", help="Agent model order: light (default) or advanced")
     a.add_argument("--offline", action="store_true", help="Use only local Ollama (skip Gemini)")
     a.add_argument("--report", action="store_true", help="Save single-file HTML and JSON report to reports/")
-    sub.add_parser("setup", help="Create decoy account and audit policy (coming next)")
-    sub.add_parser("check", help="Verify decoy integrity (coming next)")
-    sub.add_parser("watch", help="Live Security log monitor (coming next)")
+    a.add_argument("--bundle", action="store_true", help="Create SHA-256 chain-of-custody zip bundle in reports/")
+    sub.add_parser("setup", help="Create decoy account and audit policy (admin)")
+    sub.add_parser("check", help="Verify decoy and bait-file integrity (netapi32.dll)")
+    sub.add_parser("watch", help="Live Security log monitor (wevtapi.dll)")
+    fwd = sub.add_parser("forward", help="Forward alerts.jsonl to a SIEM HTTP endpoint")
+    fwd.add_argument("--url", default="http://127.0.0.1:8787/ingest")
     args = p.parse_args()
 
     if args.cmd == "analyze":
-        cmd_analyze(args.events, use_agent=args.agent, mode=args.mode, offline=args.offline, write_report=args.report)
+        cmd_analyze(args.events, use_agent=args.agent, mode=args.mode, offline=args.offline, write_report=args.report, bundle=args.bundle)
     elif args.cmd == "check":
         res = decoy_check()
         console.print(f"[bold]Decoy Check:[/bold] {res['account']} -> {res['status']}")
+        bait = check_bait_integrity()
+        console.print(f"[bold]Bait Integrity:[/bold] {bait['path']} -> {bait['status']}")
     elif args.cmd == "setup":
         res = setup_decoy()
         console.print(f"[bold]Setup done.[/bold] Decoy: {res['account']} | Bait: {res['bait_file']}")
