@@ -1,0 +1,2 @@
+{"time": "2026-12-28T17:33:05.2527704Z", "event_id": 1102, "reason": "LOG_TAMPER", "grouped_alerts": 1}
+{"time": "2026-12-29T01:00:00Z", "event_id": 4625, "reason": "DECOY_HIT", "grouped_alerts": 2}
