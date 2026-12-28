@@ -1,0 +1,639 @@
+﻿[
+    {
+        "time":  "2026-12-28T17:29:21.0144010Z",
+        "event_id":  4625,
+        "account":  "S-1-0-0 | - | - | 0 | S-1-0-0 | backup_admin |  | -1073741715 | %%2313 | -1073741718 | 3 | NtLmSsp  | NTLM | WINDOWS10 | - | - | 0 | 0 | - | 127.0.0.1 | 51168",
+        "source":  "WINDOWS10",
+        "result":  "Audit Failure"
+    },
+    {
+        "time":  "2026-12-28T17:29:21.0139109Z",
+        "event_id":  4776,
+        "account":  "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0 | backup_admin | WINDOWS10 | -1073741718",
+        "source":  "WINDOWS10",
+        "result":  "Audit Failure"
+    },
+    {
+        "time":  "2026-12-28T17:29:21.0123496Z",
+        "event_id":  4648,
+        "account":  "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | 00000000-0000-0000-0000-000000000000 | backup_admin |  | 00000000-0000-0000-0000-000000000000 | WINDOWS10 | WINDOWS10 | 4 |  | 127.0.0.1 | 445",
+        "source":  "WINDOWS10",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-28T17:29:18.7567054Z",
+        "event_id":  4625,
+        "account":  "S-1-0-0 | - | - | 0 | S-1-0-0 | backup_admin |  | -1073741715 | %%2313 | -1073741718 | 3 | NtLmSsp  | NTLM | WINDOWS10 | - | - | 0 | 0 | - | 127.0.0.1 | 51166",
+        "source":  "WINDOWS10",
+        "result":  "Audit Failure"
+    },
+    {
+        "time":  "2026-12-28T17:29:18.7561448Z",
+        "event_id":  4776,
+        "account":  "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0 | backup_admin | WINDOWS10 | -1073741718",
+        "source":  "WINDOWS10",
+        "result":  "Audit Failure"
+    },
+    {
+        "time":  "2026-12-28T17:29:18.7549165Z",
+        "event_id":  4648,
+        "account":  "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | 00000000-0000-0000-0000-000000000000 | backup_admin |  | 00000000-0000-0000-0000-000000000000 | WINDOWS10 | WINDOWS10 | 4 |  | 127.0.0.1 | 445",
+        "source":  "WINDOWS10",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-28T17:29:16.4380682Z",
+        "event_id":  4625,
+        "account":  "S-1-0-0 | - | - | 0 | S-1-0-0 | backup_admin |  | -1073741715 | %%2313 | -1073741718 | 3 | NtLmSsp  | NTLM | WINDOWS10 | - | - | 0 | 0 | - | 127.0.0.1 | 51164",
+        "source":  "WINDOWS10",
+        "result":  "Audit Failure"
+    },
+    {
+        "time":  "2026-12-28T17:29:16.4375722Z",
+        "event_id":  4776,
+        "account":  "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0 | backup_admin | WINDOWS10 | -1073741718",
+        "source":  "WINDOWS10",
+        "result":  "Audit Failure"
+    },
+    {
+        "time":  "2026-12-28T17:29:16.4368195Z",
+        "event_id":  4648,
+        "account":  "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | 00000000-0000-0000-0000-000000000000 | backup_admin |  | 00000000-0000-0000-0000-000000000000 | WINDOWS10 | WINDOWS10 | 4 |  | 127.0.0.1 | 445",
+        "source":  "WINDOWS10",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-28T17:29:14.1716331Z",
+        "event_id":  4625,
+        "account":  "S-1-0-0 | - | - | 0 | S-1-0-0 | backup_admin |  | -1073741715 | %%2313 | -1073741718 | 3 | NtLmSsp  | NTLM | WINDOWS10 | - | - | 0 | 0 | - | 127.0.0.1 | 51162",
+        "source":  "WINDOWS10",
+        "result":  "Audit Failure"
+    },
+    {
+        "time":  "2026-12-28T17:29:14.1713651Z",
+        "event_id":  4776,
+        "account":  "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0 | backup_admin | WINDOWS10 | -1073741718",
+        "source":  "WINDOWS10",
+        "result":  "Audit Failure"
+    },
+    {
+        "time":  "2026-12-28T17:29:14.1694072Z",
+        "event_id":  4648,
+        "account":  "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | 00000000-0000-0000-0000-000000000000 | backup_admin |  | 00000000-0000-0000-0000-000000000000 | WINDOWS10 | WINDOWS10 | 4 |  | 127.0.0.1 | 445",
+        "source":  "WINDOWS10",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-28T17:29:11.9158216Z",
+        "event_id":  4625,
+        "account":  "S-1-0-0 | - | - | 0 | S-1-0-0 | backup_admin |  | -1073741715 | %%2313 | -1073741718 | 3 | NtLmSsp  | NTLM | WINDOWS10 | - | - | 0 | 0 | - | 127.0.0.1 | 51160",
+        "source":  "WINDOWS10",
+        "result":  "Audit Failure"
+    },
+    {
+        "time":  "2026-12-28T17:29:11.9155011Z",
+        "event_id":  4776,
+        "account":  "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0 | backup_admin | WINDOWS10 | -1073741718",
+        "source":  "WINDOWS10",
+        "result":  "Audit Failure"
+    },
+    {
+        "time":  "2026-12-28T17:29:11.9127938Z",
+        "event_id":  4648,
+        "account":  "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | 00000000-0000-0000-0000-000000000000 | backup_admin |  | 00000000-0000-0000-0000-000000000000 | WINDOWS10 | WINDOWS10 | 4 |  | 127.0.0.1 | 445",
+        "source":  "WINDOWS10",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-28T17:29:09.6778512Z",
+        "event_id":  4625,
+        "account":  "S-1-0-0 | - | - | 0 | S-1-0-0 | backup_admin |  | -1073741715 | %%2313 | -1073741718 | 3 | NtLmSsp  | NTLM | WINDOWS10 | - | - | 0 | 0 | - | 127.0.0.1 | 51158",
+        "source":  "WINDOWS10",
+        "result":  "Audit Failure"
+    },
+    {
+        "time":  "2026-12-28T17:29:09.6739171Z",
+        "event_id":  4776,
+        "account":  "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0 | backup_admin | WINDOWS10 | -1073741718",
+        "source":  "WINDOWS10",
+        "result":  "Audit Failure"
+    },
+    {
+        "time":  "2026-12-28T17:29:09.6671889Z",
+        "event_id":  4648,
+        "account":  "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | 00000000-0000-0000-0000-000000000000 | backup_admin |  | 00000000-0000-0000-0000-000000000000 | WINDOWS10 | WINDOWS10 | 4 |  | 127.0.0.1 | 445",
+        "source":  "WINDOWS10",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:37:43.1005971Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-19 | LOCAL SERVICE | NT AUTHORITY | 997 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 632 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WINDOWS10",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:37:42.8044463Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 632 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WINDOWS10",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:37:42.7164197Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 632 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WINDOWS10",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:37:42.6634233Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-90-0-1 | DWM-1 | Window Manager | 48542 | 2 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 560 | C:\\Windows\\System32\\winlogon.exe | - | - | %%1833 | - | - | - | %%1842 | 48520 | %%1843",
+        "source":  "WINDOWS10",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:37:42.6634059Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-90-0-1 | DWM-1 | Window Manager | 48520 | 2 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 560 | C:\\Windows\\System32\\winlogon.exe | - | - | %%1833 | - | - | - | %%1842 | 48542 | %%1842",
+        "source":  "WINDOWS10",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:37:42.6633860Z",
+        "event_id":  4648,
+        "account":  "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | 00000000-0000-0000-0000-000000000000 | DWM-1 | Window Manager | 00000000-0000-0000-0000-000000000000 | localhost | localhost | 560 | C:\\Windows\\System32\\winlogon.exe | - | -",
+        "source":  "WINDOWS10",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:37:42.0460218Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 632 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WINDOWS10",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:37:41.8201281Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-20 | NETWORK SERVICE | NT AUTHORITY | 996 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 632 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WINDOWS10",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:37:41.2365490Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 632 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WINDOWS10",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:37:41.1985318Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-96-0-1 | UMFD-1 | Font Driver Host | 27976 | 2 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 560 | C:\\Windows\\System32\\winlogon.exe | - | - | %%1833 | - | - | - | %%1842 | 0 | %%1843",
+        "source":  "WINDOWS10",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:37:41.1985055Z",
+        "event_id":  4648,
+        "account":  "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | 00000000-0000-0000-0000-000000000000 | UMFD-1 | Font Driver Host | 00000000-0000-0000-0000-000000000000 | localhost | localhost | 560 | C:\\Windows\\System32\\winlogon.exe | - | -",
+        "source":  "WINDOWS10",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:37:41.1977329Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-96-0-0 | UMFD-0 | Font Driver Host | 27975 | 2 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 492 | C:\\Windows\\System32\\wininit.exe | - | - | %%1833 | - | - | - | %%1842 | 0 | %%1843",
+        "source":  "WINDOWS10",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:37:41.1977111Z",
+        "event_id":  4648,
+        "account":  "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | 00000000-0000-0000-0000-000000000000 | UMFD-0 | Font Driver Host | 00000000-0000-0000-0000-000000000000 | localhost | localhost | 492 | C:\\Windows\\System32\\wininit.exe | - | -",
+        "source":  "WINDOWS10",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:37:40.5346296Z",
+        "event_id":  4624,
+        "account":  "S-1-0-0 | - | - | 0 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 0 | - | - | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 4 |  | - | - | - | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WINDOWS10",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:37:00.6483038Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:36:58.3087538Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:36:57.7724659Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:36:57.2248814Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:36:56.7205807Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:36:55.9649270Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:36:55.2730561Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:36:54.1644311Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:36:53.5749852Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:36:52.9379778Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:36:52.4327075Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:36:51.9612983Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:36:50.9272828Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:36:48.2763905Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:36:23.3285761Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:36:22.9711528Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:36:22.3143446Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:34:07.3287071Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:33:00.8367428Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:57.4182344Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:54.2996980Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:50.0901082Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:48.0473683Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:47.8302280Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:47.1980381Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:47.1486690Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:47.1045334Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:47.0598219Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:46.6609233Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:46.5532452Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:43.8530297Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:43.6433620Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:41.7686380Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:41.4968915Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:41.4630536Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:41.0562683Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:40.6645326Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:40.4827511Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:40.1956814Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:40.1296584Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:40.1151968Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:38.3472154Z",
+        "event_id":  4732,
+        "account":  "- | S-1-5-11 | Users | Builtin | S-1-5-32-545 | S-1-5-18 | MINWINPC$ |  | 999 | -",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:38.3462175Z",
+        "event_id":  4732,
+        "account":  "- | S-1-5-4 | Users | Builtin | S-1-5-32-545 | S-1-5-18 | MINWINPC$ |  | 999 | -",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:25.8836918Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-19 | LOCAL SERVICE | NT AUTHORITY | 997 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:25.3384886Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:25.2759697Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:24.6892862Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-90-0-1 | DWM-1 | Window Manager | 75211 | 2 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 612 | C:\\Windows\\System32\\winlogon.exe | - | - | %%1833 | - | - | - | %%1842 | 75082 | %%1843",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:24.6892616Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-90-0-1 | DWM-1 | Window Manager | 75082 | 2 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 612 | C:\\Windows\\System32\\winlogon.exe | - | - | %%1833 | - | - | - | %%1842 | 75211 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:24.6889704Z",
+        "event_id":  4648,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | 00000000-0000-0000-0000-000000000000 | DWM-1 | Window Manager | 00000000-0000-0000-0000-000000000000 | localhost | localhost | 612 | C:\\Windows\\System32\\winlogon.exe | - | -",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:23.2873585Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:22.2234843Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-20 | NETWORK SERVICE | NT AUTHORITY | 996 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:20.9832113Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-96-0-0 | UMFD-0 | Font Driver Host | 45312 | 2 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 536 | C:\\Windows\\System32\\wininit.exe | - | - | %%1833 | - | - | - | %%1842 | 0 | %%1843",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:20.9831779Z",
+        "event_id":  4648,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | 00000000-0000-0000-0000-000000000000 | UMFD-0 | Font Driver Host | 00000000-0000-0000-0000-000000000000 | localhost | localhost | 536 | C:\\Windows\\System32\\wininit.exe | - | -",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:20.9795511Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-96-0-1 | UMFD-1 | Font Driver Host | 45292 | 2 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 612 | C:\\Windows\\System32\\winlogon.exe | - | - | %%1833 | - | - | - | %%1842 | 0 | %%1843",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:20.9795255Z",
+        "event_id":  4648,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | 00000000-0000-0000-0000-000000000000 | UMFD-1 | Font Driver Host | 00000000-0000-0000-0000-000000000000 | localhost | localhost | 612 | C:\\Windows\\System32\\winlogon.exe | - | -",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:20.9659084Z",
+        "event_id":  4624,
+        "account":  "S-1-5-18 | MINWINPC$ |  | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 656 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:20.7708824Z",
+        "event_id":  4720,
+        "account":  "WDAGUtilityAccount | MINWINPC | S-1-5-21-1513202398-3262067602-4017038744-504 | S-1-5-18 | MINWINPC$ |  | 999 | - | WDAGUtilityAccount | %%1793 | - | %%1793 | %%1793 | %%1793 | %%1793 | %%1793 | %%1794 | %%1794 | 513 | - | 0x0 | 0x15 | \r\n\t\t%%2080\r\n\t\t%%2082\r\n\t\t%%2084 | %%1793 | - | %%1797",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:20.7649621Z",
+        "event_id":  4732,
+        "account":  "- | S-1-5-17 | IIS_IUSRS | Builtin | S-1-5-32-568 | S-1-5-18 | MINWINPC$ |  | 999 | -",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    },
+    {
+        "time":  "2026-12-29T01:32:19.4809064Z",
+        "event_id":  4624,
+        "account":  "S-1-0-0 | - | - | 0 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 0 | - | - | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 4 |  | - | - | - | - | - | - | %%1843 | 0 | %%1842",
+        "source":  "WIN-L6MRMRBM23B",
+        "result":  "Audit Success"
+    }
+]
