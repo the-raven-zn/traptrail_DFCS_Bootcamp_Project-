@@ -1,0 +1,284 @@
+{
+  "alerts": [
+    {
+      "time": "2026-12-28T15:36:14.9422024Z",
+      "event_id": 4722,
+      "reason": "DECOY_HIT",
+      "trigger": {
+        "time": "2026-12-28T15:36:14.9422024Z",
+        "event_id": 4722,
+        "account": "backup_admin | WINDOWS10 | S-1-5-21-1513202398-3262067602-4017038744-1001 | S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039",
+        "source": "WINDOWS10",
+        "result": "Audit Success"
+      }
+    },
+    {
+      "time": "2026-12-28T15:36:14.9425076Z",
+      "event_id": 4724,
+      "reason": "DECOY_HIT",
+      "trigger": {
+        "time": "2026-12-28T15:36:14.9425076Z",
+        "event_id": 4724,
+        "account": "backup_admin | WINDOWS10 | S-1-5-21-1513202398-3262067602-4017038744-1001 | S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039",
+        "source": "WINDOWS10",
+        "result": "Audit Success"
+      }
+    },
+    {
+      "time": "2026-12-28T15:48:26.6479032Z",
+      "event_id": 4719,
+      "reason": "LOG_TAMPER",
+      "trigger": {
+        "time": "2026-12-28T15:48:26.6479032Z",
+        "event_id": 4719,
+        "account": "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | %%8278 | %%13824 | 0cce9235-69ae-11d9-bed3-505054503030 | %%8451 | 7280 | 844424930132340",
+        "source": "WINDOWS10",
+        "result": "Audit Success"
+      }
+    },
+    {
+      "time": "2026-12-28T16:13:17.5182910Z",
+      "event_id": 4625,
+      "reason": "DECOY_HIT",
+      "trigger": {
+        "time": "2026-12-28T16:13:17.5182910Z",
+        "event_id": 4625,
+        "account": "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | S-1-0-0 | backup_admin | WINDOWS10 | -1073741714 | %%2310 | -1073741710 | 2 | seclogo | Negotiate | WINDOWS10 | - | - | 0 | 764 | C:\\Windows\\System32\\svchost.exe | ::1 | 0",
+        "source": "WINDOWS10",
+        "result": "Audit Failure"
+      }
+    },
+    {
+      "time": "2026-12-28T16:57:41.2832402Z",
+      "event_id": 4719,
+      "reason": "LOG_TAMPER",
+      "trigger": {
+        "time": "2026-12-28T16:57:41.2832402Z",
+        "event_id": 4719,
+        "account": "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | %%8280 | %%14336 | 0cce923f-69ae-11d9-bed3-505054503030 | %%8449, %%8451 | 6908 | 844424930132785",
+        "source": "WINDOWS10",
+        "result": "Audit Success"
+      }
+    },
+    {
+      "time": "2026-12-28T16:57:41.3918705Z",
+      "event_id": 4719,
+      "reason": "LOG_TAMPER",
+      "trigger": {
+        "time": "2026-12-28T16:57:41.3918705Z",
+        "event_id": 4719,
+        "account": "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | %%8278 | %%13826 | 0cce9237-69ae-11d9-bed3-505054503030 | %%8451 | 1448 | 844424930132786",
+        "source": "WINDOWS10",
+        "result": "Audit Success"
+      }
+    },
+    {
+      "time": "2026-12-28T16:57:41.4978329Z",
+      "event_id": 4719,
+      "reason": "LOG_TAMPER",
+      "trigger": {
+        "time": "2026-12-28T16:57:41.4978329Z",
+        "event_id": 4719,
+        "account": "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | %%8277 | %%13568 | 0cce922f-69ae-11d9-bed3-505054503030 | %%8451 | 4572 | 844424930132787",
+        "source": "WINDOWS10",
+        "result": "Audit Success"
+      }
+    }
+  ],
+  "context": {
+    "total_in_window": 23,
+    "kept_count": 23,
+    "dropped_count": 0
+  },
+  "events": [
+    {
+      "time": "2026-12-28T15:26:28.4208642Z",
+      "event_id": 4624,
+      "account": "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 636 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:26:36.8196308Z",
+      "event_id": 4624,
+      "account": "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 636 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:27:30.6626218Z",
+      "event_id": 4624,
+      "account": "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 636 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:27:39.8724418Z",
+      "event_id": 4624,
+      "account": "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 636 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:29:37.5183603Z",
+      "event_id": 4624,
+      "account": "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 636 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:29:40.7519619Z",
+      "event_id": 4624,
+      "account": "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 636 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:30:06.9007140Z",
+      "event_id": 4624,
+      "account": "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 636 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:31:04.9764050Z",
+      "event_id": 4624,
+      "account": "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 636 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:31:23.7661068Z",
+      "event_id": 4624,
+      "account": "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 636 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:31:54.9248931Z",
+      "event_id": 4624,
+      "account": "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 636 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:32:27.1904774Z",
+      "event_id": 4624,
+      "account": "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 636 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:34:04.3566102Z",
+      "event_id": 4624,
+      "account": "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 636 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:36:14.9109607Z",
+      "event_id": 4720,
+      "account": "backup_admin | WINDOWS10 | S-1-5-21-1513202398-3262067602-4017038744-1001 | S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | - | backup_admin | %%1793 | - | %%1793 | %%1793 | %%1793 | %%1793 | %%1793 | %%1794 | %%1794 | 513 | - | 0x0 | 0x15 | \r\n\t\t%%2080\r\n\t\t%%2082\r\n\t\t%%2084 | %%1793 | - | %%1797",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:36:14.9422024Z",
+      "event_id": 4722,
+      "account": "backup_admin | WINDOWS10 | S-1-5-21-1513202398-3262067602-4017038744-1001 | S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:36:14.9425076Z",
+      "event_id": 4724,
+      "account": "backup_admin | WINDOWS10 | S-1-5-21-1513202398-3262067602-4017038744-1001 | S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:36:14.9859177Z",
+      "event_id": 4732,
+      "account": "- | S-1-5-21-1513202398-3262067602-4017038744-1001 | Users | Builtin | S-1-5-32-545 | S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | -",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:38:55.3415169Z",
+      "event_id": 4624,
+      "account": "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 636 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:40:42.5312526Z",
+      "event_id": 4624,
+      "account": "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 636 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:41:28.1170330Z",
+      "event_id": 4624,
+      "account": "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 636 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:41:37.8072196Z",
+      "event_id": 4624,
+      "account": "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 636 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:42:09.7324450Z",
+      "event_id": 4624,
+      "account": "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 636 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:44:38.8520143Z",
+      "event_id": 4624,
+      "account": "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 636 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T15:45:43.8275954Z",
+      "event_id": 4624,
+      "account": "S-1-5-18 | WINDOWS10$ | WORKGROUP | 999 | S-1-5-18 | SYSTEM | NT AUTHORITY | 999 | 5 | Advapi   | Negotiate | - | 00000000-0000-0000-0000-000000000000 | - | - | 0 | 636 | C:\\Windows\\System32\\services.exe | - | - | %%1833 | - | - | - | %%1843 | 0 | %%1842",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    }
+  ],
+  "verdict": {
+    "severity": "CRITICAL",
+    "summary": "Active tampering detected. Treat as an intrusion.",
+    "mitre": [
+      "T1098"
+    ],
+    "evidence": [
+      "Decoy account enabled or password reset (4722/4723/4724)"
+    ],
+    "could_not_determine": [
+      "Initial foothold / how the attacker reached the host",
+      "Whether server_passwords.txt was opened (requires object-access auditing 4663)"
+    ]
+  },
+  "playbook": [
+    "Confirm the decoy account (backup_admin) still exists and remains disabled.",
+    "Record the timestamp, source workstation/IP, and target account.",
+    "Export the Security log slice (wevtutil epl Security evidence.evtx) and hash it with SHA-256.",
+    "Check for other 4625/4624/4776 events from the same source IP or workstation.",
+    "Look for password-spraying or auth-burst activity targeting other accounts.",
+    "Temporarily block or rate-limit the source if it is remote.",
+    "List all newly created local accounts (4720) and group membership changes (4732).",
+    "Disable or remove any unauthorized accounts and revert unexpected Administrator additions.",
+    "Reset credentials for accounts used on this endpoint and escalate to the SOC lead.",
+    "Preserve remaining Security logs immediately before any further tampering occurs.",
+    "Isolate the host from the network to prevent lateral movement.",
+    "Escalate immediately as an active intrusion and verify audit policy integrity (auditpol)."
+  ]
+}

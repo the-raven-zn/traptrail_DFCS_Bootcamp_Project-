@@ -3,11 +3,47 @@ import json
 from rich.console import Console
 from rich.panel import Panel
 from traptrail.detector import detect
+from traptrail.context import collect, resolve_sid
 from traptrail.verdict import evaluate
+from traptrail.playbook import get_playbook
+from traptrail.report import save_reports
+from traptrail.agent import run_agent
 
 console = Console()
 
-def cmd_analyze(path: str):
+def _build_tools(events: list[dict]):
+    def get_events(event_ids=None, source=None):
+        out = events
+        if event_ids:
+            out = [e for e in out if e["event_id"] in set(event_ids)]
+        if source:
+            out = [e for e in out if source.lower() in (e.get("source") or "").lower()]
+        return out[:30]
+
+    def check_decoy():
+        try:
+            import win32net
+            info = win32net.NetUserGetInfo(None, "backup_admin", 1)
+            return {"exists": True, "disabled": bool(info["flags"] & 0x0002)}
+        except Exception as ex:
+            return {"exists": False, "error": str(ex)}
+
+    def list_local_users():
+        try:
+            import win32net
+            users, _, _ = win32net.NetUserEnum(None, 1)
+            return [{"name": u["name"], "disabled": bool(u["flags"] & 0x0002)} for u in users]
+        except Exception as ex:
+            return [{"error": str(ex)}]
+
+    return {
+        "get_events": get_events,
+        "lookup_sid": resolve_sid,
+        "check_decoy": check_decoy,
+        "list_local_users": list_local_users,
+    }
+
+def cmd_analyze(path: str, use_agent: bool = False, write_report: bool = False):
     with open(path, "r", encoding="utf-8-sig") as f:
         data = json.load(f)
     events = data if isinstance(data, list) else [data]
@@ -16,29 +52,58 @@ def cmd_analyze(path: str):
         console.print("[green]No decoy, burst, or tampering alerts found (silent run).[/green]")
         return
 
-    v = evaluate(events, alerts)
+    first = alerts[0]
+    ctx = collect(events, first["time"], first["trigger"], minutes=10)
+    related = ctx["events"]
+    v = evaluate(related, alerts)
+    playbook = get_playbook(v["severity"])
+
+    incident = {
+        "alerts": alerts,
+        "context": {k: ctx[k] for k in ("total_in_window", "kept_count", "dropped_count")},
+        "events": related,
+        "verdict": v,
+        "playbook": playbook,
+    }
+
+    agent_rep = None
+    if use_agent:
+        agent_rep = run_agent(incident, _build_tools(related), verbose=True)
+        if agent_rep:
+            incident["agent"] = agent_rep
+
     color = {"LOW": "yellow", "MEDIUM": "dark_orange", "HIGH": "red", "CRITICAL": "bold red"}[v["severity"]]
     body = (
         f"[bold]Severity:[/bold] [{color}]{v['severity']}[/{color}]\n"
         f"[bold]Verdict:[/bold] {v['summary']}\n"
         f"[bold]MITRE ATT&CK:[/bold] {', '.join(v['mitre'])}\n"
+        f"[bold]Noise filter:[/bold] {ctx['total_in_window']} in window, {ctx['kept_count']} kept, {ctx['dropped_count']} dropped\n"
         f"[bold]Alerts triggered:[/bold] {len(alerts)} | [bold]Events analyzed:[/bold] {len(events)}\n"
         f"[bold]Evidence:[/bold] {'; '.join(v['evidence'])}\n"
-        f"[bold]Could not determine:[/bold] {'; '.join(v['could_not_determine'])}"
+        f"[bold]Could not determine:[/bold] {'; '.join(v['could_not_determine'])}\n"
+        f"[bold]Next step:[/bold] {playbook[0]}"
     )
+    if agent_rep:
+        body += f"\n[bold]Agent ({agent_rep['model_used']}):[/bold] {agent_rep.get('summary', '')}"
     console.print(Panel(body, title="TrapTrail Incident Report", border_style=color))
+
+    if write_report:
+        html_p, json_p = save_reports(incident, path)
+        console.print(f"[green]Saved reports:[/green] {html_p} | {json_p}")
 
 def main():
     p = argparse.ArgumentParser(prog="traptrail")
     sub = p.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("analyze", help="Analyze saved JSON events offline")
     a.add_argument("--events", required=True, help="Path to events JSON file")
+    a.add_argument("--agent", action="store_true", help="Run optional LLM triage (Gemini -> Ollama -> rules)")
+    a.add_argument("--report", action="store_true", help="Save single-file HTML and JSON report to reports/")
     sub.add_parser("setup", help="Create decoy account and audit policy (coming next)")
     sub.add_parser("check", help="Verify decoy integrity (coming next)")
     sub.add_parser("watch", help="Live Security log monitor (coming next)")
     args = p.parse_args()
 
     if args.cmd == "analyze":
-        cmd_analyze(args.events)
+        cmd_analyze(args.events, use_agent=args.agent, write_report=args.report)
     else:
         console.print(f"[cyan]{args.cmd}[/cyan] command will be wired next.")

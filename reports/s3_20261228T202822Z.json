@@ -1,0 +1,376 @@
+{
+  "alerts": [
+    {
+      "time": "2026-12-28T17:29:09.6671889Z",
+      "event_id": 4648,
+      "reason": "DECOY_HIT",
+      "trigger": {
+        "time": "2026-12-28T17:29:09.6671889Z",
+        "event_id": 4648,
+        "account": "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | 00000000-0000-0000-0000-000000000000 | backup_admin |  | 00000000-0000-0000-0000-000000000000 | WINDOWS10 | WINDOWS10 | 4 |  | 127.0.0.1 | 445",
+        "source": "WINDOWS10",
+        "result": "Audit Success"
+      }
+    },
+    {
+      "time": "2026-12-28T17:29:09.6739171Z",
+      "event_id": 4776,
+      "reason": "DECOY_HIT",
+      "trigger": {
+        "time": "2026-12-28T17:29:09.6739171Z",
+        "event_id": 4776,
+        "account": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0 | backup_admin | WINDOWS10 | -1073741718",
+        "source": "WINDOWS10",
+        "result": "Audit Failure"
+      }
+    },
+    {
+      "time": "2026-12-28T17:29:09.6778512Z",
+      "event_id": 4625,
+      "reason": "DECOY_HIT",
+      "trigger": {
+        "time": "2026-12-28T17:29:09.6778512Z",
+        "event_id": 4625,
+        "account": "S-1-0-0 | - | - | 0 | S-1-0-0 | backup_admin |  | -1073741715 | %%2313 | -1073741718 | 3 | NtLmSsp  | NTLM | WINDOWS10 | - | - | 0 | 0 | - | 127.0.0.1 | 51158",
+        "source": "WINDOWS10",
+        "result": "Audit Failure"
+      }
+    },
+    {
+      "time": "2026-12-28T17:29:11.9127938Z",
+      "event_id": 4648,
+      "reason": "DECOY_HIT",
+      "trigger": {
+        "time": "2026-12-28T17:29:11.9127938Z",
+        "event_id": 4648,
+        "account": "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | 00000000-0000-0000-0000-000000000000 | backup_admin |  | 00000000-0000-0000-0000-000000000000 | WINDOWS10 | WINDOWS10 | 4 |  | 127.0.0.1 | 445",
+        "source": "WINDOWS10",
+        "result": "Audit Success"
+      }
+    },
+    {
+      "time": "2026-12-28T17:29:11.9155011Z",
+      "event_id": 4776,
+      "reason": "DECOY_HIT",
+      "trigger": {
+        "time": "2026-12-28T17:29:11.9155011Z",
+        "event_id": 4776,
+        "account": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0 | backup_admin | WINDOWS10 | -1073741718",
+        "source": "WINDOWS10",
+        "result": "Audit Failure"
+      }
+    },
+    {
+      "time": "2026-12-28T17:29:11.9158216Z",
+      "event_id": 4625,
+      "reason": "DECOY_HIT",
+      "trigger": {
+        "time": "2026-12-28T17:29:11.9158216Z",
+        "event_id": 4625,
+        "account": "S-1-0-0 | - | - | 0 | S-1-0-0 | backup_admin |  | -1073741715 | %%2313 | -1073741718 | 3 | NtLmSsp  | NTLM | WINDOWS10 | - | - | 0 | 0 | - | 127.0.0.1 | 51160",
+        "source": "WINDOWS10",
+        "result": "Audit Failure"
+      }
+    },
+    {
+      "time": "2026-12-28T17:29:14.1694072Z",
+      "event_id": 4648,
+      "reason": "DECOY_HIT",
+      "trigger": {
+        "time": "2026-12-28T17:29:14.1694072Z",
+        "event_id": 4648,
+        "account": "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | 00000000-0000-0000-0000-000000000000 | backup_admin |  | 00000000-0000-0000-0000-000000000000 | WINDOWS10 | WINDOWS10 | 4 |  | 127.0.0.1 | 445",
+        "source": "WINDOWS10",
+        "result": "Audit Success"
+      }
+    },
+    {
+      "time": "2026-12-28T17:29:14.1713651Z",
+      "event_id": 4776,
+      "reason": "DECOY_AND_BURST",
+      "trigger": {
+        "time": "2026-12-28T17:29:14.1713651Z",
+        "event_id": 4776,
+        "account": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0 | backup_admin | WINDOWS10 | -1073741718",
+        "source": "WINDOWS10",
+        "result": "Audit Failure"
+      }
+    },
+    {
+      "time": "2026-12-28T17:29:14.1716331Z",
+      "event_id": 4625,
+      "reason": "DECOY_AND_BURST",
+      "trigger": {
+        "time": "2026-12-28T17:29:14.1716331Z",
+        "event_id": 4625,
+        "account": "S-1-0-0 | - | - | 0 | S-1-0-0 | backup_admin |  | -1073741715 | %%2313 | -1073741718 | 3 | NtLmSsp  | NTLM | WINDOWS10 | - | - | 0 | 0 | - | 127.0.0.1 | 51162",
+        "source": "WINDOWS10",
+        "result": "Audit Failure"
+      }
+    },
+    {
+      "time": "2026-12-28T17:29:16.4368195Z",
+      "event_id": 4648,
+      "reason": "DECOY_HIT",
+      "trigger": {
+        "time": "2026-12-28T17:29:16.4368195Z",
+        "event_id": 4648,
+        "account": "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | 00000000-0000-0000-0000-000000000000 | backup_admin |  | 00000000-0000-0000-0000-000000000000 | WINDOWS10 | WINDOWS10 | 4 |  | 127.0.0.1 | 445",
+        "source": "WINDOWS10",
+        "result": "Audit Success"
+      }
+    },
+    {
+      "time": "2026-12-28T17:29:16.4375722Z",
+      "event_id": 4776,
+      "reason": "DECOY_AND_BURST",
+      "trigger": {
+        "time": "2026-12-28T17:29:16.4375722Z",
+        "event_id": 4776,
+        "account": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0 | backup_admin | WINDOWS10 | -1073741718",
+        "source": "WINDOWS10",
+        "result": "Audit Failure"
+      }
+    },
+    {
+      "time": "2026-12-28T17:29:16.4380682Z",
+      "event_id": 4625,
+      "reason": "DECOY_AND_BURST",
+      "trigger": {
+        "time": "2026-12-28T17:29:16.4380682Z",
+        "event_id": 4625,
+        "account": "S-1-0-0 | - | - | 0 | S-1-0-0 | backup_admin |  | -1073741715 | %%2313 | -1073741718 | 3 | NtLmSsp  | NTLM | WINDOWS10 | - | - | 0 | 0 | - | 127.0.0.1 | 51164",
+        "source": "WINDOWS10",
+        "result": "Audit Failure"
+      }
+    },
+    {
+      "time": "2026-12-28T17:29:18.7549165Z",
+      "event_id": 4648,
+      "reason": "DECOY_HIT",
+      "trigger": {
+        "time": "2026-12-28T17:29:18.7549165Z",
+        "event_id": 4648,
+        "account": "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | 00000000-0000-0000-0000-000000000000 | backup_admin |  | 00000000-0000-0000-0000-000000000000 | WINDOWS10 | WINDOWS10 | 4 |  | 127.0.0.1 | 445",
+        "source": "WINDOWS10",
+        "result": "Audit Success"
+      }
+    },
+    {
+      "time": "2026-12-28T17:29:18.7561448Z",
+      "event_id": 4776,
+      "reason": "DECOY_AND_BURST",
+      "trigger": {
+        "time": "2026-12-28T17:29:18.7561448Z",
+        "event_id": 4776,
+        "account": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0 | backup_admin | WINDOWS10 | -1073741718",
+        "source": "WINDOWS10",
+        "result": "Audit Failure"
+      }
+    },
+    {
+      "time": "2026-12-28T17:29:18.7567054Z",
+      "event_id": 4625,
+      "reason": "DECOY_AND_BURST",
+      "trigger": {
+        "time": "2026-12-28T17:29:18.7567054Z",
+        "event_id": 4625,
+        "account": "S-1-0-0 | - | - | 0 | S-1-0-0 | backup_admin |  | -1073741715 | %%2313 | -1073741718 | 3 | NtLmSsp  | NTLM | WINDOWS10 | - | - | 0 | 0 | - | 127.0.0.1 | 51166",
+        "source": "WINDOWS10",
+        "result": "Audit Failure"
+      }
+    },
+    {
+      "time": "2026-12-28T17:29:21.0123496Z",
+      "event_id": 4648,
+      "reason": "DECOY_HIT",
+      "trigger": {
+        "time": "2026-12-28T17:29:21.0123496Z",
+        "event_id": 4648,
+        "account": "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | 00000000-0000-0000-0000-000000000000 | backup_admin |  | 00000000-0000-0000-0000-000000000000 | WINDOWS10 | WINDOWS10 | 4 |  | 127.0.0.1 | 445",
+        "source": "WINDOWS10",
+        "result": "Audit Success"
+      }
+    },
+    {
+      "time": "2026-12-28T17:29:21.0139109Z",
+      "event_id": 4776,
+      "reason": "DECOY_AND_BURST",
+      "trigger": {
+        "time": "2026-12-28T17:29:21.0139109Z",
+        "event_id": 4776,
+        "account": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0 | backup_admin | WINDOWS10 | -1073741718",
+        "source": "WINDOWS10",
+        "result": "Audit Failure"
+      }
+    },
+    {
+      "time": "2026-12-28T17:29:21.0144010Z",
+      "event_id": 4625,
+      "reason": "DECOY_AND_BURST",
+      "trigger": {
+        "time": "2026-12-28T17:29:21.0144010Z",
+        "event_id": 4625,
+        "account": "S-1-0-0 | - | - | 0 | S-1-0-0 | backup_admin |  | -1073741715 | %%2313 | -1073741718 | 3 | NtLmSsp  | NTLM | WINDOWS10 | - | - | 0 | 0 | - | 127.0.0.1 | 51168",
+        "source": "WINDOWS10",
+        "result": "Audit Failure"
+      }
+    }
+  ],
+  "context": {
+    "total_in_window": 18,
+    "kept_count": 18,
+    "dropped_count": 0
+  },
+  "events": [
+    {
+      "time": "2026-12-28T17:29:09.6671889Z",
+      "event_id": 4648,
+      "account": "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | 00000000-0000-0000-0000-000000000000 | backup_admin |  | 00000000-0000-0000-0000-000000000000 | WINDOWS10 | WINDOWS10 | 4 |  | 127.0.0.1 | 445",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T17:29:09.6739171Z",
+      "event_id": 4776,
+      "account": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0 | backup_admin | WINDOWS10 | -1073741718",
+      "source": "WINDOWS10",
+      "result": "Audit Failure"
+    },
+    {
+      "time": "2026-12-28T17:29:09.6778512Z",
+      "event_id": 4625,
+      "account": "S-1-0-0 | - | - | 0 | S-1-0-0 | backup_admin |  | -1073741715 | %%2313 | -1073741718 | 3 | NtLmSsp  | NTLM | WINDOWS10 | - | - | 0 | 0 | - | 127.0.0.1 | 51158",
+      "source": "WINDOWS10",
+      "result": "Audit Failure"
+    },
+    {
+      "time": "2026-12-28T17:29:11.9127938Z",
+      "event_id": 4648,
+      "account": "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | 00000000-0000-0000-0000-000000000000 | backup_admin |  | 00000000-0000-0000-0000-000000000000 | WINDOWS10 | WINDOWS10 | 4 |  | 127.0.0.1 | 445",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T17:29:11.9155011Z",
+      "event_id": 4776,
+      "account": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0 | backup_admin | WINDOWS10 | -1073741718",
+      "source": "WINDOWS10",
+      "result": "Audit Failure"
+    },
+    {
+      "time": "2026-12-28T17:29:11.9158216Z",
+      "event_id": 4625,
+      "account": "S-1-0-0 | - | - | 0 | S-1-0-0 | backup_admin |  | -1073741715 | %%2313 | -1073741718 | 3 | NtLmSsp  | NTLM | WINDOWS10 | - | - | 0 | 0 | - | 127.0.0.1 | 51160",
+      "source": "WINDOWS10",
+      "result": "Audit Failure"
+    },
+    {
+      "time": "2026-12-28T17:29:14.1694072Z",
+      "event_id": 4648,
+      "account": "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | 00000000-0000-0000-0000-000000000000 | backup_admin |  | 00000000-0000-0000-0000-000000000000 | WINDOWS10 | WINDOWS10 | 4 |  | 127.0.0.1 | 445",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T17:29:14.1713651Z",
+      "event_id": 4776,
+      "account": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0 | backup_admin | WINDOWS10 | -1073741718",
+      "source": "WINDOWS10",
+      "result": "Audit Failure"
+    },
+    {
+      "time": "2026-12-28T17:29:14.1716331Z",
+      "event_id": 4625,
+      "account": "S-1-0-0 | - | - | 0 | S-1-0-0 | backup_admin |  | -1073741715 | %%2313 | -1073741718 | 3 | NtLmSsp  | NTLM | WINDOWS10 | - | - | 0 | 0 | - | 127.0.0.1 | 51162",
+      "source": "WINDOWS10",
+      "result": "Audit Failure"
+    },
+    {
+      "time": "2026-12-28T17:29:16.4368195Z",
+      "event_id": 4648,
+      "account": "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | 00000000-0000-0000-0000-000000000000 | backup_admin |  | 00000000-0000-0000-0000-000000000000 | WINDOWS10 | WINDOWS10 | 4 |  | 127.0.0.1 | 445",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T17:29:16.4375722Z",
+      "event_id": 4776,
+      "account": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0 | backup_admin | WINDOWS10 | -1073741718",
+      "source": "WINDOWS10",
+      "result": "Audit Failure"
+    },
+    {
+      "time": "2026-12-28T17:29:16.4380682Z",
+      "event_id": 4625,
+      "account": "S-1-0-0 | - | - | 0 | S-1-0-0 | backup_admin |  | -1073741715 | %%2313 | -1073741718 | 3 | NtLmSsp  | NTLM | WINDOWS10 | - | - | 0 | 0 | - | 127.0.0.1 | 51164",
+      "source": "WINDOWS10",
+      "result": "Audit Failure"
+    },
+    {
+      "time": "2026-12-28T17:29:18.7549165Z",
+      "event_id": 4648,
+      "account": "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | 00000000-0000-0000-0000-000000000000 | backup_admin |  | 00000000-0000-0000-0000-000000000000 | WINDOWS10 | WINDOWS10 | 4 |  | 127.0.0.1 | 445",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T17:29:18.7561448Z",
+      "event_id": 4776,
+      "account": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0 | backup_admin | WINDOWS10 | -1073741718",
+      "source": "WINDOWS10",
+      "result": "Audit Failure"
+    },
+    {
+      "time": "2026-12-28T17:29:18.7567054Z",
+      "event_id": 4625,
+      "account": "S-1-0-0 | - | - | 0 | S-1-0-0 | backup_admin |  | -1073741715 | %%2313 | -1073741718 | 3 | NtLmSsp  | NTLM | WINDOWS10 | - | - | 0 | 0 | - | 127.0.0.1 | 51166",
+      "source": "WINDOWS10",
+      "result": "Audit Failure"
+    },
+    {
+      "time": "2026-12-28T17:29:21.0123496Z",
+      "event_id": 4648,
+      "account": "S-1-5-21-1513202398-3262067602-4017038744-1000 | windows | WINDOWS10 | 217039 | 00000000-0000-0000-0000-000000000000 | backup_admin |  | 00000000-0000-0000-0000-000000000000 | WINDOWS10 | WINDOWS10 | 4 |  | 127.0.0.1 | 445",
+      "source": "WINDOWS10",
+      "result": "Audit Success"
+    },
+    {
+      "time": "2026-12-28T17:29:21.0139109Z",
+      "event_id": 4776,
+      "account": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0 | backup_admin | WINDOWS10 | -1073741718",
+      "source": "WINDOWS10",
+      "result": "Audit Failure"
+    },
+    {
+      "time": "2026-12-28T17:29:21.0144010Z",
+      "event_id": 4625,
+      "account": "S-1-0-0 | - | - | 0 | S-1-0-0 | backup_admin |  | -1073741715 | %%2313 | -1073741718 | 3 | NtLmSsp  | NTLM | WINDOWS10 | - | - | 0 | 0 | - | 127.0.0.1 | 51168",
+      "source": "WINDOWS10",
+      "result": "Audit Failure"
+    }
+  ],
+  "verdict": {
+    "severity": "MEDIUM",
+    "summary": "Repeated failed logons / auth-burst pattern detected.",
+    "mitre": [
+      "T1078",
+      "T1110"
+    ],
+    "evidence": [
+      "18 alert(s) including burst or repeated attempts"
+    ],
+    "could_not_determine": [
+      "Initial foothold / how the attacker reached the host",
+      "Whether server_passwords.txt was opened (requires object-access auditing 4663)"
+    ]
+  },
+  "playbook": [
+    "Confirm the decoy account (backup_admin) still exists and remains disabled.",
+    "Record the timestamp, source workstation/IP, and target account.",
+    "Export the Security log slice (wevtutil epl Security evidence.evtx) and hash it with SHA-256.",
+    "Check for other 4625/4624/4776 events from the same source IP or workstation.",
+    "Look for password-spraying or auth-burst activity targeting other accounts.",
+    "Temporarily block or rate-limit the source if it is remote."
+  ]
+}
