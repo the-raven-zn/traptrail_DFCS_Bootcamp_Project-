@@ -1,152 +1,249 @@
-"""Minimal local web GUI for TrapTrail (stdlib http.server, zero extra dependencies)."""
+"""Full local web GUI for TrapTrail (stdlib http.server, zero extra dependencies)."""
 import json
+import subprocess
+import sys
 import webbrowser
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import urlparse
 
-from traptrail.bundle import create_evidence_bundle
-from traptrail.context import collect_context
-from traptrail.decoy import check_bait_integrity, check_decoy
-from traptrail.detector import detect
+from traptrail.decoy import (
+    check_bait_integrity,
+    check_decoy,
+    list_local_users,
+    setup_decoy,
+)
 from traptrail.forwarder import forward_alerts
-from traptrail.playbook import build_playbook
-from traptrail.report import write_reports
-from traptrail.timeline import build_timeline
-from traptrail.verdict import make_verdict
 
 HTML_PAGE = """<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>TrapTrail — Minimal SOC Dashboard</title>
+<title>TrapTrail — Full SOC Dashboard</title>
 <style>
-  :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; }
+  :root { --bg:#0b1120; --card:#111827; --card2:#1e293b; --border:#334155; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --crit:#ef4444; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); padding:24px; }
-  .wrap { max-width:980px; margin:0 auto; }
-  h1 { margin:0 0 4px; font-size:1.5rem; }
-  .sub { color:var(--muted); margin:0 0 20px; font-size:.9rem; }
+  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:16px 24px; border-bottom:1px solid var(--border); background:#0f172a; display:flex; justify-content:space-between; align-items:center; }
+  header h1 { margin:0; font-size:1.3rem; }
+  header .sub { color:var(--muted); font-size:.85rem; }
+  .wrap { max-width:1100px; margin:0 auto; padding:20px 24px; }
+  .tabs { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+  .tab { background:var(--card); border:1px solid var(--border); color:var(--text); padding:8px 14px; border-radius:6px; cursor:pointer; font-size:.88rem; }
+  .tab.active { background:#0284c7; border-color:#0284c7; font-weight:600; }
+  .panel { display:none; }
+  .panel.active { display:block; }
   .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:16px; }
-  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
-  select, button, input[type=checkbox] { font-size:.9rem; }
-  select, button { background:#0f172a; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:8px 12px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  select, input[type=text], button { background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:8px 12px; font-size:.88rem; }
+  input[type=text] { min-width:260px; }
   button { cursor:pointer; background:#0284c7; border-color:#0284c7; font-weight:600; }
   button.sec { background:transparent; border-color:var(--border); font-weight:500; }
   button:hover { opacity:.9; }
-  .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-weight:700; font-size:.8rem; }
-  .CRITICAL { background:#991b1b; color:#fecaca; }
-  .HIGH { background:#9a3412; color:#fed7aa; }
-  .MEDIUM { background:#854d0e; color:#fef08a; }
-  .LOW { background:#1e40af; color:#bfdbfe; }
-  .NONE { background:#166534; color:#bbf7d0; }
-  pre { background:#0b1120; border:1px solid var(--border); border-radius:6px; padding:12px; overflow:auto; font-size:.82rem; white-space:pre-wrap; }
-  a { color:var(--accent); }
-  .kv { display:grid; grid-template-columns:150px 1fr; gap:6px 12px; font-size:.9rem; }
-  .k { color:var(--muted); }
+  pre { background:#020617; border:1px solid var(--border); border-radius:6px; padding:12px; overflow:auto; font-size:.82rem; white-space:pre-wrap; max-height:420px; }
+  table { width:100%; border-collapse:collapse; font-size:.86rem; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+  th { color:var(--muted); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .muted { color:var(--muted); font-size:.85rem; }
+  .pill { padding:2px 8px; border-radius:999px; font-size:.75rem; font-weight:600; background:var(--card2); }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>TrapTrail</h1>
-  <p class="sub">Minimal SOC Dashboard &mdash; Deterministic Honeytoken Detection &amp; Triage</p>
+<header>
+  <div>
+    <h1>TrapTrail</h1>
+    <div class="sub">Full Local Console &mdash; Honeytoken Detection, Integrity, Evidence &amp; Forwarder</div>
+  </div>
+  <span class="pill">127.0.0.1</span>
+</header>
 
-  <div class="card">
-    <div class="row" style="justify-content:space-between;">
-      <strong>Decoy &amp; Bait-File Integrity</strong>
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('analyze', this)">Analyze</button>
+    <button class="tab" onclick="showTab('decoy', this)">Decoy &amp; Integrity</button>
+    <button class="tab" onclick="showTab('alerts', this)">Alerts &amp; SIEM</button>
+    <button class="tab" onclick="showTab('reports', this)">Reports &amp; Bundles</button>
+    <button class="tab" onclick="showTab('watch', this)">Live Watch</button>
+  </div>
+
+  <!-- ANALYZE -->
+  <div id="tab-analyze" class="panel active">
+    <div class="card">
+      <strong>Run TrapTrail Pipeline</strong>
+      <p class="muted" style="margin:6px 0 12px;">Executes the full CLI pipeline (detector &rarr; alert &rarr; context &rarr; verdict &rarr; timeline &rarr; playbook &rarr; report).</p>
       <div class="row">
-        <button class="sec" onclick="checkStatus()">Refresh Status</button>
-        <button class="sec" onclick="sendForward()">Forward alerts.jsonl</button>
+        <select id="sampleSel"></select>
+        <select id="agentMode">
+          <option value="rules">Rules-only (no LLM)</option>
+          <option value="offline">Agent: offline (Ollama qwen2.5:3b)</option>
+          <option value="light">Agent: light (Gemini waterfall)</option>
+          <option value="advanced">Agent: advanced (Gemini waterfall)</option>
+        </select>
+        <label class="row" style="gap:6px;"><input type="checkbox" id="repChk" checked /> --report</label>
+        <label class="row" style="gap:6px;"><input type="checkbox" id="bunChk" checked /> --bundle</label>
+        <button onclick="runAnalyze()">Run Analysis</button>
       </div>
     </div>
-    <div id="statusBox" style="margin-top:10px;font-size:.88rem;color:var(--muted);">Loading...</div>
-  </div>
-
-  <div class="card">
-    <strong>Analyze Sample Events</strong>
-    <div class="row" style="margin-top:10px;">
-      <select id="sampleSel"></select>
-      <select id="agentMode">
-        <option value="rules">Rules-only (no LLM)</option>
-        <option value="offline">Agent: offline (Ollama)</option>
-        <option value="light">Agent: light (Gemini waterfall)</option>
-        <option value="advanced">Agent: advanced (Gemini waterfall)</option>
-      </select>
-      <label class="row" style="gap:6px;font-size:.88rem;">
-        <input type="checkbox" id="bundleChk" checked /> Create .bundle.zip
-      </label>
-      <button onclick="runAnalyze()">Run Analysis</button>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <strong>Output</strong>
+        <span id="analyzeStatus" class="muted">Idle</span>
+      </div>
+      <pre id="analyzeOut">Select a sample and click Run Analysis.</pre>
     </div>
   </div>
 
-  <div class="card" id="resultCard" style="display:none;">
-    <div class="row" style="justify-content:space-between;margin-bottom:10px;">
-      <strong>Incident Report</strong>
-      <span id="sevBadge" class="badge NONE">NONE</span>
+  <!-- DECOY -->
+  <div id="tab-decoy" class="panel">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <strong>Decoy Account &amp; Bait-File Check (netapi32.dll + SHA-256)</strong>
+        <div class="row">
+          <button onclick="loadDecoy()">Refresh Check</button>
+          <button class="sec" onclick="runSetup()">Setup Decoy (Admin)</button>
+        </div>
+      </div>
+      <pre id="decoyOut">Loading...</pre>
     </div>
-    <div id="resultKv" class="kv"></div>
-    <div id="links" style="margin-top:12px;font-size:.88rem;"></div>
-    <pre id="timelineBox" style="margin-top:12px;"></pre>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <strong>Local Users (NetUserEnum)</strong>
+        <button class="sec" onclick="loadUsers()">Refresh Users</button>
+      </div>
+      <div id="usersBox" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- ALERTS -->
+  <div id="tab-alerts" class="panel">
+    <div class="card">
+      <strong>SIEM Forwarder</strong>
+      <p class="muted" style="margin:6px 0 12px;">Ships grouped alerts from <code>alerts.jsonl</code> to any HTTP ingest endpoint (e.g., <code>python -m traptrail.forwarder --serve</code>).</p>
+      <div class="row">
+        <input type="text" id="fwdUrl" value="http://127.0.0.1:8787/ingest" />
+        <button onclick="sendForward()">Forward alerts.jsonl</button>
+        <button class="sec" onclick="loadAlerts()">Reload alerts.jsonl</button>
+      </div>
+      <div id="fwdStatus" class="muted" style="margin-top:8px;"></div>
+    </div>
+    <div class="card">
+      <strong>alerts.jsonl</strong>
+      <pre id="alertsOut">Loading...</pre>
+    </div>
+  </div>
+
+  <!-- REPORTS -->
+  <div id="tab-reports" class="panel">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <strong>Saved Reports &amp; Evidence Bundles (reports/)</strong>
+        <button class="sec" onclick="loadReports()">Refresh List</button>
+      </div>
+      <div id="reportsBox" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- WATCH -->
+  <div id="tab-watch" class="panel">
+    <div class="card">
+      <strong>Live Windows Security Log Watcher (wevtapi.dll)</strong>
+      <p class="muted" style="margin:8px 0;">Reading the live Windows Security event log requires an <strong>Administrator</strong> PowerShell session. Run this command to stream real-time alerts into the console and <code>alerts.jsonl</code>:</p>
+      <pre>traptrail watch</pre>
+      <p class="muted">Monitored Event IDs: 4625, 4648, 4776, 4720, 4722, 4723, 4724, 4732, 1102, 4719.</p>
+    </div>
   </div>
 </div>
 
 <script>
+function showTab(name, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+  if (name === 'decoy') { loadDecoy(); loadUsers(); }
+  if (name === 'alerts') { loadAlerts(); }
+  if (name === 'reports') { loadReports(); }
+}
+
 async function loadSamples() {
   const r = await fetch('/api/samples');
   const list = await r.json();
-  const sel = document.getElementById('sampleSel');
-  sel.innerHTML = list.map(s => `<option value="${s}">${s}</option>`).join('');
+  document.getElementById('sampleSel').innerHTML = list.map(s => `<option value="${s}">${s}</option>`).join('');
 }
-async function checkStatus() {
-  const r = await fetch('/api/status');
-  const d = await r.json();
-  document.getElementById('statusBox').innerHTML =
-    `<div><strong>Decoy (${d.decoy.account}):</strong> ${d.decoy.status}</div>` +
-    `<div><strong>Bait file (${d.bait.path}):</strong> ${d.bait.status}</div>`;
-}
+
 async function runAnalyze() {
   const sample = document.getElementById('sampleSel').value;
   const mode = document.getElementById('agentMode').value;
-  const bundle = document.getElementById('bundleChk').checked;
-  const res = await fetch('/api/analyze', {
+  const report = document.getElementById('repChk').checked;
+  const bundle = document.getElementById('bunChk').checked;
+  document.getElementById('analyzeStatus').textContent = 'Running...';
+  document.getElementById('analyzeOut').textContent = 'Executing traptrail analyze...';
+  const r = await fetch('/api/analyze', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({ sample, mode, bundle })
+    body: JSON.stringify({ sample, mode, report, bundle })
   });
-  const d = await res.json();
-  document.getElementById('resultCard').style.display = 'block';
-  const badge = document.getElementById('sevBadge');
-  badge.className = 'badge ' + (d.severity || 'NONE');
-  badge.textContent = d.severity || 'NONE';
+  const d = await r.json();
+  document.getElementById('analyzeStatus').textContent = 'Exit code: ' + d.rc;
+  document.getElementById('analyzeOut').textContent = d.output || '(no output)';
+}
 
-  if (d.silent) {
-    document.getElementById('resultKv').innerHTML =
-      `<div class="k">Result</div><div>No decoy alerts triggered (silent / false-positive clean).</div>`;
-    document.getElementById('links').innerHTML = '';
-    document.getElementById('timelineBox').textContent = '';
+async function loadDecoy() {
+  const r = await fetch('/api/status');
+  const d = await r.json();
+  document.getElementById('decoyOut').textContent = JSON.stringify(d, null, 2);
+}
+
+async function runSetup() {
+  const r = await fetch('/api/setup', { method: 'POST' });
+  const d = await r.json();
+  document.getElementById('decoyOut').textContent = JSON.stringify(d, null, 2);
+}
+
+async function loadUsers() {
+  const r = await fetch('/api/users');
+  const list = await r.json();
+  if (list.length && list[0].error) {
+    document.getElementById('usersBox').innerHTML = `<pre>${list[0].error}</pre>`;
     return;
   }
-  document.getElementById('resultKv').innerHTML =
-    `<div class="k">Verdict</div><div>${d.verdict}</div>` +
-    `<div class="k">MITRE ATT&amp;CK</div><div>${(d.mitre || []).join(', ') || '—'}</div>` +
-    `<div class="k">Evidence</div><div>${(d.evidence || []).join('; ') || '—'}</div>` +
-    `<div class="k">Gaps</div><div>${(d.gaps || []).join('; ') || '—'}</div>` +
-    `<div class="k">Next step</div><div>${d.next_step || '—'}</div>` +
-    (d.agent_note ? `<div class="k">Agent</div><div>${d.agent_note}</div>` : '');
+  const rows = list.map(u => `<tr><td>${u.name}</td><td>${u.disabled ? 'Disabled' : 'Enabled'}</td></tr>`).join('');
+  document.getElementById('usersBox').innerHTML = `<table><tr><th>Account</th><th>Status</th></tr>${rows}</table>`;
+}
 
-  let lnk = '';
-  if (d.html_report) lnk += `<a href="/reports/${d.html_name}" target="_blank">Open HTML Report</a>`;
-  if (d.bundle_name) lnk += ` &nbsp;|&nbsp; <a href="/reports/${d.bundle_name}" target="_blank">Download .bundle.zip</a>`;
-  document.getElementById('links').innerHTML = lnk;
-  document.getElementById('timelineBox').textContent = (d.timeline || []).join('\n');
-}
-async function sendForward() {
-  const r = await fetch('/api/forward', { method: 'POST' });
+async function loadAlerts() {
+  const r = await fetch('/api/alerts');
   const d = await r.json();
-  alert(d.message);
+  document.getElementById('alertsOut').textContent = d.content || '(alerts.jsonl is empty or missing)';
 }
+
+async function sendForward() {
+  const url = document.getElementById('fwdUrl').value.trim();
+  const r = await fetch('/api/forward', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ url })
+  });
+  const d = await r.json();
+  document.getElementById('fwdStatus').textContent = d.message;
+}
+
+async function loadReports() {
+  const r = await fetch('/api/reports');
+  const list = await r.json();
+  if (!list.length) {
+    document.getElementById('reportsBox').innerHTML = '<div class="muted">No reports generated yet.</div>';
+    return;
+  }
+  const rows = list.map(f =>
+    `<tr><td><a href="/reports/${f.name}" target="_blank">${f.name}</a></td><td>${f.size} bytes</td></tr>`
+  ).join('');
+  document.getElementById('reportsBox').innerHTML = `<table><tr><th>File</th><th>Size</th></tr>${rows}</table>`;
+}
+
 loadSamples();
-checkStatus();
 </script>
 </body>
 </html>
@@ -175,17 +272,32 @@ class _TrapTrailGUIHandler(BaseHTTPRequestHandler):
             samples = sorted(p.name for p in Path("samples").glob("*.json"))
             self._send_json(samples)
         elif parsed.path == "/api/status":
-            self._send_json({
-                "decoy": check_decoy(),
-                "bait": check_bait_integrity(),
-            })
+            self._send_json({"decoy": check_decoy(), "bait": check_bait_integrity()})
+        elif parsed.path == "/api/users":
+            self._send_json(list_local_users())
+        elif parsed.path == "/api/alerts":
+            p = Path("alerts.jsonl")
+            self._send_json({"content": p.read_text(encoding="utf-8") if p.exists() else ""})
+        elif parsed.path == "/api/reports":
+            rdir = Path("reports")
+            files = []
+            if rdir.exists():
+                for p in sorted(rdir.iterdir(), key=lambda x: x.stat().st_mtime, reverse=True):
+                    if p.is_file():
+                        files.append({"name": p.name, "size": p.stat().st_size})
+            self._send_json(files)
         elif parsed.path.startswith("/reports/"):
             fname = Path(parsed.path.replace("/reports/", "")).name
             fpath = Path("reports") / fname
             if not fpath.exists():
                 self.send_error(404)
                 return
-            ctype = "application/zip" if fname.endswith(".zip") else "text/html; charset=utf-8"
+            if fname.endswith(".zip"):
+                ctype = "application/zip"
+            elif fname.endswith(".json"):
+                ctype = "application/json; charset=utf-8"
+            else:
+                ctype = "text/html; charset=utf-8"
             raw = fpath.read_bytes()
             self.send_response(200)
             self.send_header("Content-Type", ctype)
@@ -201,61 +313,28 @@ class _TrapTrailGUIHandler(BaseHTTPRequestHandler):
 
         if self.path == "/api/analyze":
             sample_name = Path(body.get("sample", "s4.json")).name
-            sample_path = Path("samples") / sample_name
-            events = json.loads(sample_path.read_text(encoding="utf-8"))
-            hits = detect(events)
-            if not hits:
-                self._send_json({"silent": True, "severity": "NONE"})
-                return
-
-            ctx = collect_context(events, hits)
-            verdict = make_verdict(hits, ctx)
-            timeline = build_timeline(events, hits, verdict)
-            playbook = build_playbook(verdict)
-
-            agent_rep = None
-            agent_note = ""
+            cmd = [sys.executable, "-m", "traptrail.cli", "analyze", "--events", f"samples/{sample_name}"]
             mode = body.get("mode", "rules")
-            if mode != "rules":
-                try:
-                    from traptrail.agent import run_agent
-                    agent_rep = run_agent(
-                        events,
-                        hits,
-                        verdict,
-                        mode="light" if mode == "offline" else mode,
-                        offline=(mode == "offline"),
-                    )
-                    agent_note = f"{agent_rep.get('model_used', 'unknown')} — {agent_rep.get('summary', '')}"
-                except Exception as ex:
-                    agent_note = f"Agent fallback to rules-only ({ex})"
-
-            html_p, json_p = write_reports(sample_name.replace(".json", ""), verdict, timeline, playbook, ctx, agent_rep)
-            bundle_name = ""
+            if mode == "offline":
+                cmd += ["--agent", "--offline"]
+            elif mode in ("light", "advanced"):
+                cmd += ["--agent", "--mode", mode]
+            if body.get("report"):
+                cmd.append("--report")
             if body.get("bundle"):
-                zp = create_evidence_bundle(html_p, json_p)
-                bundle_name = Path(zp).name
-
-            self._send_json({
-                "silent": False,
-                "severity": verdict.get("severity", "LOW"),
-                "verdict": verdict.get("summary", ""),
-                "mitre": verdict.get("mitre", []),
-                "evidence": verdict.get("evidence", []),
-                "gaps": verdict.get("gaps", []),
-                "next_step": (playbook[0] if isinstance(playbook, list) and playbook else str(playbook)),
-                "timeline": timeline,
-                "agent_note": agent_note,
-                "html_report": html_p,
-                "html_name": Path(html_p).name,
-                "bundle_name": bundle_name,
-            })
+                cmd.append("--bundle")
+            proc = subprocess.run(cmd, capture_output=True, text=True)
+            out = (proc.stdout or "") + (("\n" + proc.stderr) if proc.stderr else "")
+            self._send_json({"rc": proc.returncode, "output": out.strip()})
+        elif self.path == "/api/setup":
+            self._send_json(setup_decoy())
         elif self.path == "/api/forward":
+            url = body.get("url") or "http://127.0.0.1:8787/ingest"
             try:
-                count = forward_alerts()
-                self._send_json({"message": f"Forwarded {count} alert(s) to http://127.0.0.1:8787/ingest"})
+                count = forward_alerts(url=url)
+                self._send_json({"message": f"Forwarded {count} alert(s) to {url}"})
             except Exception as ex:
-                self._send_json({"message": f"Forward failed (is --serve running?): {ex}"}, code=500)
+                self._send_json({"message": f"Forward failed (is receiver running?): {ex}"}, code=500)
         else:
             self.send_error(404)
 
@@ -266,7 +345,7 @@ class _TrapTrailGUIHandler(BaseHTTPRequestHandler):
 def launch_gui(host: str = "127.0.0.1", port: int = 8788, open_browser: bool = True):
     url = f"http://{host}:{port}"
     srv = HTTPServer((host, port), _TrapTrailGUIHandler)
-    print(f"[gui] TrapTrail dashboard running at {url} (Ctrl+C to stop)")
+    print(f"[gui] TrapTrail full dashboard running at {url} (Ctrl+C to stop)")
     if open_browser:
         webbrowser.open(url)
     try:
