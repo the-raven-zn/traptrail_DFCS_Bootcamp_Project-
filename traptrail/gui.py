@@ -18,7 +18,7 @@ from traptrail.forwarder import forward_alerts
 
 SESSION_TOKEN = secrets.token_hex(16)
 
-HTML_PAGE = """<!doctype html>
+HTML_PAGE = r"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -389,7 +389,7 @@ async function runAnalyze() {
       const tl = d.summary.timeline || [];
       if (tl.length) {
         document.getElementById('timelineWrap').style.display = 'block';
-        document.getElementById('timelineOut').textContent = tl.join('\n');
+        document.getElementById('timelineOut').textContent = tl.join('\\n');
       } else {
         document.getElementById('timelineWrap').style.display = 'none';
       }
