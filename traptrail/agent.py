@@ -1,4 +1,5 @@
-"""TrapTrail agent mode: two-mode Gemini waterfall (light / advanced) -> Ollama -> rules-only.
+"""TrapTrail agent mode: Gemini free-tier waterfall (gemini-3.5-flash-lite first)
+or strictly offline local Ollama -> rules-only fallback.
 Read-only tools only. Rule severity is a hard floor (never lowered)."""
 import json
 import os
@@ -11,19 +12,20 @@ GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
 
 MODES = {
     "light": [
-        "gemini-flash-latest",
-        "gemini-2.5-flash",
-        "gemini-flash-lite-latest",
-        "gemini-2.5-flash-lite",
-        "gemma-4-26b-a4b-it",
-        "gemma-4-31b-it",
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite",
+        "gemini-3.6-flash",
+        "gemini-3.8-flash",
+        "gemini-4-hydrogen",
+        "gemini-helium",
     ],
     "advanced": [
-        "gemini-pro-latest",
-        "gemini-2.5-pro",
-        "gemini-flash-latest",
-        "gemini-2.5-flash",
-        "gemini-flash-lite-latest",
+        "gemini-3.5-flash-lite",
+        "gemini-helium",
+        "gemini-4-hydrogen",
+        "gemini-3.8-flash",
+        "gemini-3.6-flash",
+        "gemini-3.1-flash-lite",
     ],
 }
 
@@ -161,23 +163,25 @@ def _run_loop(client: OpenAI, model: str, incident: dict, tools_impl: dict):
             messages.append({"role": "tool", "tool_call_id": tc.id, "content": _wrap(out)})
     return None
 
-def _build_candidates(mode: str = "light"):
-    models = MODES.get(mode, MODES["light"])
-    timeout = 60.0 if mode == "advanced" else 25.0
+def _build_candidates(mode: str = "light", offline_only: bool = False):
     candidates = []
-    api_key = os.environ.get("GEMINI_API_KEY")
-    if api_key:
-        g_client = OpenAI(base_url=GEMINI_BASE_URL, api_key=api_key, timeout=timeout, max_retries=0)
-        for m in models:
-            candidates.append((g_client, m, f"gemini:{m}"))
-    local_client = OpenAI(base_url=OLLAMA_BASE_URL, api_key="ollama", timeout=45.0, max_retries=0)
+    if not offline_only:
+        models = MODES.get(mode, MODES["light"])
+        timeout = 60.0 if mode == "advanced" else 30.0
+        api_key = os.environ.get("GEMINI_API_KEY")
+        if api_key:
+            g_client = OpenAI(base_url=GEMINI_BASE_URL, api_key=api_key, timeout=timeout, max_retries=0)
+            for m in models:
+                candidates.append((g_client, m, f"gemini:{m}"))
+    local_client = OpenAI(base_url=OLLAMA_BASE_URL, api_key="ollama", timeout=180.0, max_retries=0)
     candidates.append((local_client, OLLAMA_MODEL, f"ollama:{OLLAMA_MODEL}"))
     return candidates
 
-def run_agent(incident: dict, tools_impl: dict, mode: str = "light", verbose: bool = True):
+def run_agent(incident: dict, tools_impl: dict, mode: str = "light", offline_only: bool = False, verbose: bool = True):
     if verbose:
-        print(f"[agent] mode={mode}")
-    for client, model, label in _build_candidates(mode):
+        tag = "offline-only" if offline_only else f"online (mode={mode})"
+        print(f"[agent] {tag}")
+    for client, model, label in _build_candidates(mode, offline_only=offline_only):
         try:
             result = _run_loop(client, model, incident, tools_impl)
             if result is not None:
