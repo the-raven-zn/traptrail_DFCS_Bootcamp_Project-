@@ -14,6 +14,7 @@ from traptrail.decoy import check_decoy as decoy_check, check_bait_integrity, se
 from traptrail.bundle import create_evidence_bundle
 from traptrail.logcollector import watch_security
 from traptrail.forwarder import forward_alerts
+from traptrail.gui import launch_gui
 
 console = Console()
 
@@ -123,6 +124,8 @@ def main():
     sub.add_parser("watch", help="Live Security log monitor (wevtapi.dll)")
     fwd = sub.add_parser("forward", help="Forward alerts.jsonl to a SIEM HTTP endpoint")
     fwd.add_argument("--url", default="http://127.0.0.1:8787/ingest")
+    g = sub.add_parser("gui", help="Launch minimal local web dashboard")
+    g.add_argument("--port", type=int, default=8788)
     args = p.parse_args()
 
     if args.cmd == "analyze":
@@ -142,5 +145,7 @@ def main():
         watch_security(on_alert=_live_alert)
     elif args.cmd == "forward":
         forward_alerts(url=args.url)
+    elif args.cmd == "gui":
+        launch_gui(port=args.port)
     else:
         console.print(f"[cyan]{args.cmd}[/cyan] command will be wired next.")
