@@ -14,6 +14,7 @@ from traptrail.decoy import (
     list_local_users,
     setup_decoy,
 )
+from traptrail.ai_summary import get_summary_state, run_summary_pass, set_summary_mode, start_background_summary
 from traptrail.forwarder import forward_alerts
 
 SESSION_TOKEN = secrets.token_hex(16)
@@ -101,6 +102,23 @@ HTML_PAGE = r"""<!doctype html>
     <div class="kpi"><div class="label">Bait File Integrity</div><div class="val" id="kpiBait"><span class="dot"></span>Checking...</div></div>
     <div class="kpi"><div class="label">Recorded Alerts</div><div class="val" id="kpiAlerts">&mdash;</div></div>
     <div class="kpi"><div class="label">Saved Artifacts</div><div class="val" id="kpiReports">&mdash;</div></div>
+  </div>
+
+  <div class="card" id="aiSummaryCard">
+    <div class="row between" style="margin-bottom:8px;">
+      <strong>Live AI Summary (20s pass + instant alert trigger)</strong>
+      <div class="row">
+        <select id="aiSumMode" onchange="changeAiMode()">
+          <option value="offline">Ollama (qwen2.5:3b)</option>
+          <option value="light">Gemini (light)</option>
+          <option value="advanced">Gemini (advanced)</option>
+          <option value="rules">Rules-only</option>
+        </select>
+        <button class="sec" onclick="pollAiSummary(true)">Refresh Now</button>
+      </div>
+    </div>
+    <div id="aiSummaryText" style="font-size:.9rem;line-height:1.45;">Loading live summary...</div>
+    <div id="aiSummaryMeta" class="muted" style="margin-top:8px;font-size:.78rem;">—</div>
   </div>
 
   <div class="tabs">
@@ -419,7 +437,26 @@ function refreshAll() {
   loadReports();
 }
 
+async function pollAiSummary(force) {
+  try {
+    const d = force
+      ? await (await apiPost('/api/ai-summary-mode', { refresh: true })).json()
+      : await (await fetch('/api/ai-summary')).json();
+    document.getElementById('aiSummaryText').textContent = d.summary || 'No summary yet.';
+    document.getElementById('aiSummaryMeta').textContent =
+      `Model: ${d.model} | Trigger: ${d.trigger} | Alerts: ${d.alert_count} | Updated: ${d.updated_at || 'pending'}`;
+  } catch (e) {}
+}
+async function changeAiMode() {
+  const mode = document.getElementById('aiSumMode').value;
+  const d = await (await apiPost('/api/ai-summary-mode', { mode })).json();
+  document.getElementById('aiSummaryText').textContent = d.summary || 'No summary yet.';
+  document.getElementById('aiSummaryMeta').textContent =
+    `Model: ${d.model} | Trigger: ${d.trigger} | Alerts: ${d.alert_count} | Updated: ${d.updated_at || 'pending'}`;
+}
 refreshAll();
+pollAiSummary(false);
+setInterval(() => pollAiSummary(false), 3000);
 </script>
 </body>
 </html>
@@ -475,6 +512,8 @@ class _TrapTrailGUIHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(raw)))
             self.end_headers()
             self.wfile.write(raw)
+        elif parsed.path == "/api/ai-summary":
+            self._send_json(get_summary_state())
         elif parsed.path == "/api/samples":
             samples = sorted(p.name for p in Path("samples").glob("*.json"))
             self._send_json(samples)
@@ -560,6 +599,11 @@ class _TrapTrailGUIHandler(BaseHTTPRequestHandler):
                 "html_name": new_html,
                 "bundle_name": new_zip,
             })
+        elif self.path == "/api/ai-summary-mode":
+            if body.get("refresh"):
+                self._send_json(run_summary_pass("manual"))
+            else:
+                self._send_json(set_summary_mode(body.get("mode", "offline")))
         elif self.path == "/api/setup":
             self._send_json(setup_decoy())
         elif self.path == "/api/forward":
@@ -578,6 +622,7 @@ class _TrapTrailGUIHandler(BaseHTTPRequestHandler):
 
 def launch_gui(host: str = "127.0.0.1", port: int = 8788, open_browser: bool = True):
     url = f"http://{host}:{port}"
+    start_background_summary()
     srv = HTTPServer((host, port), _TrapTrailGUIHandler)
     print(f"[gui] TrapTrail SOC Console running at {url} (Ctrl+C to stop)")
     if open_browser:
