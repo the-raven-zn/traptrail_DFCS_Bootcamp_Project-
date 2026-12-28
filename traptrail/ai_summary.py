@@ -106,13 +106,27 @@ def _generate_with_ai(mode: str, context_text: str) -> tuple[str, str]:
             import os
             api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
             if api_key:
-                from google import genai
-                client = genai.Client(api_key=api_key)
-                model_name = "gemini-2.5-flash" if mode == "light" else "gemini-2.5-pro"
-                resp = client.models.generate_content(model=model_name, contents=prompt)
-                text = (resp.text or "").strip()
-                if text:
-                    return text, model_name
+                from openai import OpenAI
+                client = OpenAI(
+                    api_key=api_key,
+                    base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+                )
+                candidates = (
+                    ["gemini-flash-lite-latest", "gemini-2.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-latest", "gemini-2.5-flash"]
+                    if mode == "light"
+                    else ["gemini-flash-latest", "gemini-2.5-flash", "gemini-3.5-flash", "gemini-pro-latest", "gemini-2.5-pro"]
+                )
+                for model_name in candidates:
+                    try:
+                        resp = client.chat.completions.create(
+                            model=model_name,
+                            messages=[{"role": "user", "content": prompt}],
+                        )
+                        text = (resp.choices[0].message.content or "").strip()
+                        if text:
+                            return text, model_name
+                    except Exception:
+                        continue
         except Exception:
             pass
     return "", "rules-fallback"
