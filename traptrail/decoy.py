@@ -1,9 +1,71 @@
-"""Decoy account setup, netapi32.dll integrity check, and local user enumeration."""
+"""Decoy account setup, netapi32.dll integrity check, bait-file SHA-256 check, and local user enum."""
+import hashlib
+import json
+import os
 import subprocess
+from datetime import datetime, timezone
 from pathlib import Path
 
 DECOY_ACCOUNT = "backup_admin"
 FAKE_PASS = "Fake#Pass2026!"
+BASELINE_FILE = Path("bait_baseline.json")
+
+def _hash_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def record_bait_baseline(bait_path: Path) -> dict:
+    st = bait_path.stat()
+    meta = {
+        "path": str(bait_path),
+        "sha256": _hash_file(bait_path),
+        "atime": datetime.fromtimestamp(st.st_atime, timezone.utc).isoformat(),
+        "mtime": datetime.fromtimestamp(st.st_mtime, timezone.utc).isoformat(),
+    }
+    BASELINE_FILE.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    return meta
+
+def check_bait_integrity(bait_path: str | None = None) -> dict:
+    if bait_path:
+        p = Path(bait_path)
+    elif BASELINE_FILE.exists():
+        p = Path(json.loads(BASELINE_FILE.read_text(encoding="utf-8"))["path"])
+    else:
+        p = Path.home() / "Documents" / "server_passwords.txt"
+
+    if not p.exists():
+        return {"path": str(p), "exists": False, "status": "MISSING (bait file not found)"}
+
+    st = p.stat()
+    curr_hash = _hash_file(p)
+    curr_atime = datetime.fromtimestamp(st.st_atime, timezone.utc).isoformat()
+    curr_mtime = datetime.fromtimestamp(st.st_mtime, timezone.utc).isoformat()
+
+    if not BASELINE_FILE.exists():
+        record_bait_baseline(p)
+        return {
+            "path": str(p),
+            "exists": True,
+            "sha256": curr_hash,
+            "atime": curr_atime,
+            "status": "BASELINE CREATED (future checks will detect edits or access)",
+        }
+
+    base = json.loads(BASELINE_FILE.read_text(encoding="utf-8"))
+    if curr_hash != base.get("sha256"):
+        status = "ALERT (bait file MODIFIED — SHA-256 mismatch)"
+    elif curr_atime != base.get("atime"):
+        status = f"WARNING (bait file ACCESSED — atime changed to {curr_atime})"
+    else:
+        status = "OK (SHA-256 and atime unchanged)"
+
+    return {
+        "path": str(p),
+        "exists": True,
+        "sha256": curr_hash,
+        "atime": curr_atime,
+        "mtime": curr_mtime,
+        "status": status,
+    }
 
 def setup_decoy(account: str = DECOY_ACCOUNT, bait_dir: str | None = None) -> dict:
     cmds = [
@@ -24,7 +86,8 @@ def setup_decoy(account: str = DECOY_ACCOUNT, bait_dir: str | None = None) -> di
     target.mkdir(parents=True, exist_ok=True)
     bait = target / "server_passwords.txt"
     bait.write_text(f"{account} / {FAKE_PASS}\n", encoding="utf-8")
-    return {"account": account, "bait_file": str(bait), "steps": results}
+    baseline = record_bait_baseline(bait)
+    return {"account": account, "bait_file": str(bait), "baseline_sha256": baseline["sha256"], "steps": results}
 
 def check_decoy(account: str = DECOY_ACCOUNT) -> dict:
     try:
