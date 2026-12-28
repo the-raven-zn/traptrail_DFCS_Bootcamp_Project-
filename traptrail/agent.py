@@ -1,4 +1,4 @@
-"""TrapTrail agent mode: Gemini free-tier waterfall -> local Ollama -> rules-only.
+"""TrapTrail agent mode: two-mode Gemini waterfall (light / advanced) -> Ollama -> rules-only.
 Read-only tools only. Rule severity is a hard floor (never lowered)."""
 import json
 import os
@@ -8,10 +8,24 @@ SEV = ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
 MAX_STEPS = 6
 
 GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
-GEMINI_FALLBACK_ORDER = [
-    "gemini-helium",
-    "gemini-3.8-flash",
-]
+
+MODES = {
+    "light": [
+        "gemini-flash-latest",
+        "gemini-2.5-flash",
+        "gemini-flash-lite-latest",
+        "gemini-2.5-flash-lite",
+        "gemma-4-26b-a4b-it",
+        "gemma-4-31b-it",
+    ],
+    "advanced": [
+        "gemini-pro-latest",
+        "gemini-2.5-pro",
+        "gemini-flash-latest",
+        "gemini-2.5-flash",
+        "gemini-flash-lite-latest",
+    ],
+}
 
 OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434/v1")
 OLLAMA_MODEL = os.environ.get("TRAPTRAIL_LOCAL_MODEL", "qwen2.5:3b")
@@ -147,19 +161,23 @@ def _run_loop(client: OpenAI, model: str, incident: dict, tools_impl: dict):
             messages.append({"role": "tool", "tool_call_id": tc.id, "content": _wrap(out)})
     return None
 
-def _build_candidates():
+def _build_candidates(mode: str = "light"):
+    models = MODES.get(mode, MODES["light"])
+    timeout = 60.0 if mode == "advanced" else 25.0
     candidates = []
     api_key = os.environ.get("GEMINI_API_KEY")
     if api_key:
-        g_client = OpenAI(base_url=GEMINI_BASE_URL, api_key=api_key, timeout=45.0, max_retries=0)
-        for m in GEMINI_FALLBACK_ORDER:
+        g_client = OpenAI(base_url=GEMINI_BASE_URL, api_key=api_key, timeout=timeout, max_retries=0)
+        for m in models:
             candidates.append((g_client, m, f"gemini:{m}"))
     local_client = OpenAI(base_url=OLLAMA_BASE_URL, api_key="ollama", timeout=45.0, max_retries=0)
     candidates.append((local_client, OLLAMA_MODEL, f"ollama:{OLLAMA_MODEL}"))
     return candidates
 
-def run_agent(incident: dict, tools_impl: dict, verbose: bool = True):
-    for client, model, label in _build_candidates():
+def run_agent(incident: dict, tools_impl: dict, mode: str = "light", verbose: bool = True):
+    if verbose:
+        print(f"[agent] mode={mode}")
+    for client, model, label in _build_candidates(mode):
         try:
             result = _run_loop(client, model, incident, tools_impl)
             if result is not None:

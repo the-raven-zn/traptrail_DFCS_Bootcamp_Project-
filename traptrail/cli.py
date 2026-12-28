@@ -43,7 +43,7 @@ def _build_tools(events: list[dict]):
         "list_local_users": list_local_users,
     }
 
-def cmd_analyze(path: str, use_agent: bool = False, write_report: bool = False):
+def cmd_analyze(path: str, use_agent: bool = False, mode: str = "light", write_report: bool = False):
     with open(path, "r", encoding="utf-8-sig") as f:
         data = json.load(f)
     events = data if isinstance(data, list) else [data]
@@ -68,7 +68,7 @@ def cmd_analyze(path: str, use_agent: bool = False, write_report: bool = False):
 
     agent_rep = None
     if use_agent:
-        agent_rep = run_agent(incident, _build_tools(related), verbose=True)
+        agent_rep = run_agent(incident, _build_tools(related), mode=mode, verbose=True)
         if agent_rep:
             incident["agent"] = agent_rep
 
@@ -97,6 +97,7 @@ def main():
     a = sub.add_parser("analyze", help="Analyze saved JSON events offline")
     a.add_argument("--events", required=True, help="Path to events JSON file")
     a.add_argument("--agent", action="store_true", help="Run optional LLM triage (Gemini -> Ollama -> rules)")
+    a.add_argument("--mode", choices=["light", "advanced"], default="light", help="Agent model order: light (default) or advanced")
     a.add_argument("--report", action="store_true", help="Save single-file HTML and JSON report to reports/")
     sub.add_parser("setup", help="Create decoy account and audit policy (coming next)")
     sub.add_parser("check", help="Verify decoy integrity (coming next)")
@@ -104,6 +105,6 @@ def main():
     args = p.parse_args()
 
     if args.cmd == "analyze":
-        cmd_analyze(args.events, use_agent=args.agent, write_report=args.report)
+        cmd_analyze(args.events, use_agent=args.agent, mode=args.mode, write_report=args.report)
     else:
         console.print(f"[cyan]{args.cmd}[/cyan] command will be wired next.")
