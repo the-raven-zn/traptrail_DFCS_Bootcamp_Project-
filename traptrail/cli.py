@@ -8,6 +8,9 @@ from traptrail.verdict import evaluate
 from traptrail.playbook import get_playbook
 from traptrail.report import save_reports
 from traptrail.agent import run_agent
+from traptrail.alert import group_alerts, emit_instant_alert
+from traptrail.timeline import build_timeline
+from traptrail.decoy import check_decoy as decoy_check
 
 console = Console()
 
@@ -52,17 +55,22 @@ def cmd_analyze(path: str, use_agent: bool = False, mode: str = "light", offline
         console.print("[green]No decoy, burst, or tampering alerts found (silent run).[/green]")
         return
 
-    first = alerts[0]
+    groups = group_alerts(alerts, window_minutes=5)
+    first = groups[0][0]
+    emit_instant_alert(first, incident_count=len(groups[0]))
     ctx = collect(events, first["time"], first["trigger"], minutes=10)
     related = ctx["events"]
     v = evaluate(related, alerts)
     playbook = get_playbook(v["severity"])
+    timeline = build_timeline(related)
 
     incident = {
         "alerts": alerts,
         "context": {k: ctx[k] for k in ("total_in_window", "kept_count", "dropped_count")},
         "events": related,
         "verdict": v,
+        "grouped_incidents": len(groups),
+        "timeline": timeline,
         "playbook": playbook,
     }
 
@@ -110,5 +118,8 @@ def main():
 
     if args.cmd == "analyze":
         cmd_analyze(args.events, use_agent=args.agent, mode=args.mode, offline=args.offline, write_report=args.report)
+    elif args.cmd == "check":
+        res = decoy_check()
+        console.print(f"[bold]Decoy Check:[/bold] {res['account']} -> {res['status']}")
     else:
         console.print(f"[cyan]{args.cmd}[/cyan] command will be wired next.")
