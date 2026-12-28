@@ -10,11 +10,7 @@ MAX_STEPS = 6
 GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
 GEMINI_FALLBACK_ORDER = [
     "gemini-helium",
-    "gemini-4-hydrogen",
     "gemini-3.8-flash",
-    "gemini-3.6-flash",
-    "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite",
 ]
 
 OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434/v1")
@@ -155,7 +151,7 @@ def _build_candidates():
     candidates = []
     api_key = os.environ.get("GEMINI_API_KEY")
     if api_key:
-        g_client = OpenAI(base_url=GEMINI_BASE_URL, api_key=api_key, timeout=20.0, max_retries=0)
+        g_client = OpenAI(base_url=GEMINI_BASE_URL, api_key=api_key, timeout=45.0, max_retries=0)
         for m in GEMINI_FALLBACK_ORDER:
             candidates.append((g_client, m, f"gemini:{m}"))
     local_client = OpenAI(base_url=OLLAMA_BASE_URL, api_key="ollama", timeout=45.0, max_retries=0)
@@ -172,7 +168,7 @@ def run_agent(incident: dict, tools_impl: dict, verbose: bool = True):
                 return result
         except Exception as ex:
             if verbose:
-                print(f"[agent] {label} unavailable ({type(ex).__name__}), trying next...")
+                print(f"[agent] {label} unavailable ({type(ex).__name__}: {ex}), trying next...")
     if verbose:
         print("[agent] all models unavailable — falling back to rules-only report.")
     return None
