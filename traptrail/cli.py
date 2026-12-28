@@ -104,6 +104,9 @@ def cmd_analyze(path: str, use_agent: bool = False, mode: str = "light", offline
     if write_report or bundle:
         html_p, json_p = save_reports(incident, path)
         console.print(f"[green]Saved reports:[/green] {html_p} | {json_p}")
+        if bundle:
+            zp = create_evidence_bundle(html_p, json_p)
+            console.print(f"[bold green]Evidence bundle:[/bold green] {zp}")
 
 def main():
     p = argparse.ArgumentParser(prog="traptrail")
