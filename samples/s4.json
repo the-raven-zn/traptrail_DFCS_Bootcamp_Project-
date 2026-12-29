@@ -1,7 +1,9 @@
-﻿{
-    "time":  "2026-12-28T17:33:05.2527704Z",
-    "event_id":  1102,
-    "account":  "windows",
-    "source":  "WINDOWS10",
-    "result":  "Audit Success"
-}
+[
+  {
+    "time": "2026-12-28T17:33:05.2527704Z",
+    "event_id": 1102,
+    "account": "windows",
+    "source": "WINDOWS10",
+    "result": "Audit Success"
+  }
+]
