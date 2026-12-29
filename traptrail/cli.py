@@ -149,3 +149,6 @@ def main():
         launch_gui(port=args.port)
     else:
         console.print(f"[cyan]{args.cmd}[/cyan] command will be wired next.")
+
+if __name__ == "__main__":
+    main()
