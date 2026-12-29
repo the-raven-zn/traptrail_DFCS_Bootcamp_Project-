@@ -15,5 +15,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pywin32 rich pytest openai
-      - run: pip install --no-build-isolation -e .
+      - run: pip install -e .
       - run: pytest -v
