@@ -448,3 +448,26 @@ Create a folder named `docs/screenshots/` and save your screenshots with these e
 - **M. Zain Nasir**
 - **Aiman Naeem**
 - **Mehak Zahra**
+## Vigil-SOC Integration
+
+TrapTrail alerts (`LOG_TAMPER` Event 1102, `DECOY_HIT` Events 4625 / 4722) can be ingested into **Vigil-SOC v1.4.0** for triage and AI-assisted investigation.
+
+### AI Gateway Configuration
+Vigil-SOC connects through its Bifrost gateway to both hosted and local inference backends:
+- **Local LLM (Ollama on Windows host):** Exposed on `http://192.168.91.1:11434` (`qwen2.5:1.5b` / `qwen2.5:3b`) for offline/local analysis.
+- **Hosted LLM (Gemini):** Configured as a fast fallback (`gemini-3.5-flash-lite` / `gemini-flash-latest`) for interactive **Ask Vigil** investigations when local GPU VRAM is constrained.
+
+![Vigil-SOC AI Models Configuration](docs/screenshots/vigil-ai-models.png)
+
+### Triage Queue (27 Imported Alerts)
+All 27 TrapTrail findings load directly into the Vigil-SOC **Triage queue** with source metadata (`traptrail`) and Windows Event IDs preserved.
+
+![Vigil-SOC Triage Queue with TrapTrail Alerts](docs/screenshots/vigil-findings-list.png)
+
+### AI-Assisted Investigation (Ask Vigil)
+Analysts can query **Ask Vigil** (`Ctrl+K`) directly from the console for immediate containment guidance on high-priority alerts such as Windows Event 1102 (audit log cleared):
+1. **Isolate the Affected Host Immediately** to stop lateral movement and preserve volatile state.
+2. **Preserve and Extract Remaining Artifacts** (memory dumps, shadow copies, MFT, Sysmon/PowerShell/SIEM logs).
+3. **Revoke and Rotate Credentials** tied to active sessions on the affected endpoint.
+
+![Ask Vigil Containment Guidance for Windows Event 1102](docs/screenshots/vigil-ai-investigation.png)
