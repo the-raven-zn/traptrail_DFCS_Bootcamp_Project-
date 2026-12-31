@@ -24,7 +24,7 @@ HTML_PAGE = r"""<!doctype html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>TrapTrail — SOC Triage Console</title>
+<title>TrapTrail: Windows Honeytoken Detection, Integrity Verification &amp; Forensic Triage Toolkit</title>
 <style>
   :root {
     --bg:#090e1a; --surface:#111827; --surface2:#1b2436; --border:#273449;
@@ -87,7 +87,7 @@ HTML_PAGE = r"""<!doctype html>
     <div class="logo">TT</div>
     <div>
       <h1>TrapTrail</h1>
-      <div class="sub">Local SOC Triage Console &mdash; Honeytoken Detection, Integrity &amp; Forensics</div>
+      <div class="sub">Windows Honeytoken Detection, Integrity Verification &amp; Forensic Triage Toolkit</div>
     </div>
   </div>
   <div class="row">
@@ -505,6 +505,33 @@ class _TrapTrailGUIHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urlparse(self.path)
+        if parsed.path.startswith("/canary/"):
+            import datetime
+            token = Path(parsed.path).name
+            ts = datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
+            alert = {
+                "time": ts,
+                "event_id": 4663,
+                "reason": "CANARY_OPEN",
+                "account": "local_user",
+                "source": self.client_address[0],
+                "token": token,
+            }
+            with open("alerts.jsonl", "a", encoding="utf-8") as f:
+                f.write(json.dumps(alert) + "\n")
+            png = (
+                b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01"
+                b"\x00\x00\x00\x01\x08\x06\x00\x00\x00\x1f\x15c4\x00\x00"
+                b"\x00\nIDATx\x9cc\x00\x01\x00\x00\x05\x00\x01\r\n-\xb4"
+                b"\x00\x00\x00\x00IEND\xaeB`\x82"
+            )
+            self.send_response(200)
+            self.send_header("Content-Type", "image/png")
+            self.send_header("Content-Length", str(len(png)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(png)
+            return
         if parsed.path == "/":
             raw = HTML_PAGE.replace("__CSRF_TOKEN__", SESSION_TOKEN).encode("utf-8")
             self.send_response(200)
@@ -624,7 +651,7 @@ def launch_gui(host: str = "127.0.0.1", port: int = 8788, open_browser: bool = T
     url = f"http://{host}:{port}"
     start_background_summary()
     srv = HTTPServer((host, port), _TrapTrailGUIHandler)
-    print(f"[gui] TrapTrail SOC Console running at {url} (Ctrl+C to stop)")
+    print(f"[gui] TrapTrail Toolkit running at {url} (Ctrl+C to stop)")
     if open_browser:
         webbrowser.open(url)
     try:
