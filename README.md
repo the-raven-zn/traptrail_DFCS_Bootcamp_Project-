@@ -9,7 +9,7 @@
 TrapTrail is a low-noise Windows deception, detection, and forensic triage toolkit built for defensive security teams and DFCS labs. It deploys local honeytoken artifacts (a disabled decoy account, a baseline-tracked bait file, and a phone-home HTML canary), monitors Windows Security event logs via native Win32 APIs, filters surrounding log noise, produces deterministic MITRE ATT&CK verdicts, packages SHA-256 chain-of-custody evidence bundles, and provides a zero-dependency local web dashboard with optional human-supervised AI triage.
 
 > **Hero Screenshot:**  
-> ![TrapTrail Dashboard Overview](docs/screenshots/01_dashboard_overview.png)  
+> ![TrapTrail Dashboard Overview](docs/screenshots/04_traptrail_gui.png)  
 > *Capture: Full browser window of `http://127.0.0.1:8788` showing the TrapTrail header, status cards, Live AI Summary banner, and Analyze tab.*
 
 ---
@@ -141,7 +141,7 @@ traptrail_DFCS_Bootcamp_Project-/
    ```
 
 > **Installation Screenshot:**  
-> ![CLI Help and Pytest Output](docs/screenshots/03_install_and_help.png)  
+> ![CLI Help and Pytest Output](docs/screenshots/01_pytest_passing.png)  
 > *Capture: Terminal showing `traptrail.exe --help` and `pytest.exe -v` passing `7 passed`.*
 
 ---
@@ -328,8 +328,12 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 [System.IO.Compression.ZipFile]::OpenRead($latestZip.FullName).Entries | Select-Object FullName, Length
 ```
 
+
+> **SHA-256 Tamper Verification Screenshot:**  
+> ![SHA-256 Tamper Test](docs/screenshots/02_sha256_tamper_test.png)
+
 > **HTML Report & Evidence Bundle Screenshot:**  
-> ![Generated HTML Report and Bundle Contents](docs/screenshots/12_html_report_and_bundle.png)  
+> ![Generated HTML Report and Bundle Contents](docs/screenshots/05_incident_html_report.png)  
 > *Capture: Opened `.html` report in browser (or terminal listing the contents of `.bundle.zip` including `manifest_sha256.txt`).*
 
 ---
@@ -365,7 +369,7 @@ TrapTrail includes a built-in HTTP forwarder to ship alerts off-host before an a
 TrapTrail can feed external SOC platforms such as [Vigil-SOC/vigil](https://github.com/Vigil-SOC/vigil) (running on Linux/Docker) by pointing `traptrail forward --url http://<vigil-host>:<port>/ingest` at its ingest endpoint.
 
 > **SIEM Forwarding Screenshot (Optional):**  
-> ![Forwarder and Mock SIEM Listener](docs/screenshots/13_siem_forwarder.png)  
+> ![Forwarder and Mock SIEM Listener](docs/screenshots/03_siem_forwarder_test.png)  
 > *Capture: Mock SIEM listener or Vigil-SOC dashboard receiving forwarded TrapTrail alerts.*
 
 ---
