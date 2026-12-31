@@ -160,7 +160,7 @@ Run these commands from `C:\Users\raven_0000\traptrail_DFCS_Bootcamp_Project-`:
 ## 7. Web Dashboard User Manual (`traptrail gui`)
 Launch the dashboard with:
 ```powershell
-.\.venv\Scripts	raptrail.exe gui
+.\.venv\Scripts	traptrail.exe gui
 ```
 The server binds strictly to `http://127.0.0.1:8788` (loopback only, CSRF-protected via a per-session token).
 
