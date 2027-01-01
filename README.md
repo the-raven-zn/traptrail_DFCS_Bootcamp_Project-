@@ -114,7 +114,7 @@ traptrail_DFCS_Bootcamp_Project-/
    ```
 4. Verify installation:
    ```powershell
-   .\.venv\Scripts	raptrail.exe --help
+   .\.venv\Scripts	traptrail.exe --help
    .\.venv\Scripts\pytest.exe -v
    ```
 
@@ -127,15 +127,15 @@ Run these commands from `C:\Users\raven_0000\traptrail_DFCS_Bootcamp_Project-`:
 
 1. Analyze a critical tampering event offline and generate a full evidence bundle:
    ```powershell
-   .\.venv\Scripts	raptrail.exe analyze --events samples\s4.json --offline --report --bundle
+   .\.venv\Scripts	traptrail.exe analyze --events samples\s4.json --offline --report --bundle
    ```
 2. Verify false-positive suppression (expects silent output):
    ```powershell
-   .\.venv\Scripts	raptrail.exe analyze --events samplesp_normal.json --offline
+   .\.venv\Scripts	traptrail.exe analyze --events samplesp_normal.json --offline
    ```
 3. Launch the local web dashboard:
    ```powershell
-   .\.venv\Scripts	raptrail.exe gui
+   .\.venv\Scripts	traptrail.exe gui
    ```
    Open `http://127.0.0.1:8788` in your browser. Press `Ctrl+C` in the terminal to stop the server.
 
